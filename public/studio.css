@@ -269,3 +269,13 @@
     font-size: 25px;
   }
 }
+
+/* The Catail PDF card: a download button of its own, not just a link to its page. */
+.studio-pdf__meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.studio-pdf .ui-actions {
+  margin-top: auto;
+}
