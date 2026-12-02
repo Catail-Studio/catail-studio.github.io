@@ -149,6 +149,12 @@ const CONVERT_NOTES_EN = {
 
 // Catail PDF's notes.
 const PDF_NOTES_TR = {
+  "0.3.0": [
+    "Sekmeler: her PDF kendi sekmesinde, kendi geri al geçmişiyle açılır. Ctrl+Tab ile geç, × ile kapat. Bir sekmeyi dışarı sürükle, kendi penceresinde açılsın; başka bir pencerenin üstüne bırakırsan oraya geçer.",
+    "Yeni \"Şekiller\" aracı: dikdörtgen, kare, yuvarlak köşeli dikdörtgen, elips, daire, üçgen, yıldız, çizgi ve ok. Çizgi rengi, dolgu ve kalınlık seçilir; Shift oranı korur. PDF'e gerçek vektör olarak kaydedilir.",
+    "Klasik menü çubuğu (Dosya, Düzen, Görünüm, Araçlar, Yardım), kısayollarıyla birlikte.",
+    "Sayfalarda arama (Ctrl+F), sayfaya git (Ctrl+G), yazdırma (Ctrl+P), son açılan dosyalar, Farklı kaydet ve hazır yakınlaştırma oranları.",
+  ],
   "0.2.0": [
     "PDF'in kendi yazısı artık seçilip kopyalanabiliyor.",
     "Yeni \"Yazıyı düzenle\" aracı: sayfadaki bir yazıya tıklayıp yerinde değiştir, seçtiğin yazıyı Delete ile sil. Boyutu ve rengi korunur.",
@@ -163,6 +169,12 @@ const PDF_NOTES_TR = {
   ],
 };
 const PDF_NOTES_EN = {
+  "0.3.0": [
+    "Tabs: every PDF opens in its own tab with its own undo history. Switch with Ctrl+Tab, close with ×. Drag a tab out to give it a window of its own, or drop it on another window to move it there.",
+    "New \"Shapes\" tool: rectangle, square, rounded rectangle, ellipse, circle, triangle, star, line and arrow, with a line colour, a fill and a width. Shift keeps the proportions. Saved into the PDF as real vectors.",
+    "A classic menu bar (File, Edit, View, Tools, Help) with the keyboard shortcuts.",
+    "Search the pages (Ctrl+F), go to a page (Ctrl+G), print (Ctrl+P), recent files, Save as and zoom presets.",
+  ],
   "0.2.0": [
     "The PDF's own text can now be selected and copied.",
     "New \"Edit text\" tool: click text on the page to change it in place, or select some and press Delete. Its size and colour are kept.",
