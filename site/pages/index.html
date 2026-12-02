@@ -46,6 +46,31 @@
         </div>
       </section>
 
+      <!-- ===== All in one: the launcher ===== -->
+      <section class="ui-section ui-container" id="launcher">
+        <div class="ui-card studio-launcher">
+          <div class="studio-launcher__text">
+            <span class="ui-eyebrow">Hepsi bir arada</span>
+            <h2 class="ui-title">Catail Launcher</h2>
+            <p class="ui-lead">
+              Bütün kedilerimizi tek pencereden kur, aç ve güncelle. Hiç gerekmez de: her uygulamanın kendi indirme düğmesi
+              aşağıda duruyor, tek tek de kurabilirsin.
+            </p>
+            <div class="ui-actions">
+              <a class="ui-button ui-button--primary" data-download="launcher" href="{{download:launcher}}">
+                <!-- include windows-icon -->
+                <span class="ui-button__text"><span>Launcher'ı indir</span><small data-download-meta="launcher">En son sürüm</small></span>
+              </a>
+            </div>
+          </div>
+          <div class="studio-launcher__tiles" aria-hidden="true">
+            <span style="--i: 0">Ss</span>
+            <span style="--i: 1">C</span>
+            <span style="--i: 2">P</span>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== Products: Catail first, then what's coming ===== -->
       <section class="ui-section ui-container" id="urunler">
         <div class="ui-heading">
@@ -70,7 +95,7 @@
               <li>16 dil ve beş kedi teması; sayfa da seçtiğin kediye bürünür</li>
             </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download href="https://github.com/Catail-Studio/catail-ss/releases/latest">İndir</a>
+              <a class="ui-button ui-button--primary" data-download href="{{download:catail}}">İndir</a>
               <a class="ui-button ui-button--quiet" href="{{to:catail/index.html}}">Catail-SS'i incele</a>
             </div>
           </div>
@@ -96,7 +121,7 @@
               <li>Ses ve video için FFmpeg, yalnızca sen onaylarsan</li>
             </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="convert" href="https://github.com/Catail-Studio/catail-convert/releases/latest">Hemen indir</a>
+              <a class="ui-button ui-button--primary" data-download="convert" href="{{download:convert}}">Hemen indir</a>
               <a class="ui-button ui-button--quiet" href="{{to:convert/index.html}}">Catail Convert'i incele</a>
             </div>
           </div>
@@ -115,7 +140,7 @@
             <p>PDF'lerini bilgisayarında düzenle: sayfaları diz, birleştir, döndür; üstüne yaz, çiz ve imzala. İnternete hiç bağlanmaz.</p>
             <p class="studio-pdf__meta">Windows 10 ve 11 · ücretsiz · MIT</p>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="pdf" href="https://github.com/Catail-Studio/catail-pdf/releases/latest">İndir</a>
+              <a class="ui-button ui-button--primary" data-download="pdf" href="{{download:pdf}}">İndir</a>
               <a class="ui-button ui-button--quiet" href="{{to:pdf/index.html}}">Catail PDF'i incele</a>
             </div>
           </article>
@@ -128,31 +153,6 @@
             <p>Hangi küçük aracı isterdin? GitHub'da yaz, sıradaki kedi o olabilir.</p>
             <span class="ui-button ui-button--quiet">Öneri yaz</span>
           </a>
-        </div>
-      </section>
-
-      <!-- ===== All in one: the launcher (shows once its first installer is out) ===== -->
-      <section class="ui-section ui-container" id="launcher">
-        <div class="ui-card studio-launcher">
-          <div class="studio-launcher__text">
-            <span class="ui-eyebrow">Hepsi bir arada</span>
-            <h2 class="ui-title">Catail Launcher</h2>
-            <p class="ui-lead">
-              Bütün kedilerimizi tek pencereden kur, aç ve güncelle. Hiç gerekmez de: her uygulamanın kendi indirme düğmesi
-              yukarıda duruyor, tek tek de kurabilirsin.
-            </p>
-            <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/latest">
-                <!-- include windows-icon -->
-                <span class="ui-button__text"><span>Launcher'ı indir</span><small data-download-meta="launcher">En son sürüm</small></span>
-              </a>
-            </div>
-          </div>
-          <div class="studio-launcher__tiles" aria-hidden="true">
-            <span style="--i: 0">Ss</span>
-            <span style="--i: 1">C</span>
-            <span style="--i: 2">P</span>
-          </div>
         </div>
       </section>
 
@@ -196,7 +196,7 @@
           <h2 class="ui-title">İlk kedimizle tanış.</h2>
           <p class="ui-lead">Catail ücretsiz, açık kaynak ve bir kısayol uzağında.</p>
           <div class="ui-actions ui-actions--center">
-            <a class="ui-button ui-button--primary ui-button--large" data-download href="https://github.com/Catail-Studio/catail-ss/releases/latest">
+            <a class="ui-button ui-button--primary ui-button--large" data-download href="{{download:catail}}">
               <!-- include windows-icon -->
               <span class="ui-button__text"><span>Windows için indir</span><small data-download-meta>En son sürüm</small></span>
             </a>

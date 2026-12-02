@@ -102,7 +102,7 @@ Bir sayfada bir şeyi değiştirdiğinde öbür dildekini de değiştir. Alan ad
 
 ## İndirme düğmesi
 
-`release.js`, GitHub API'den yayımlanmış son sürümleri okur ve içinde kurulum dosyası (`Catail_<sürüm>_x64-setup.exe`) olan en yenisine bağlanır. Taslaklar, ön sürümler ve kurulum dosyası henüz yüklenmemiş sürümler atlanır. Sonuç beş dakika tarayıcıda saklanır ve sürümler sayfasıyla paylaşılır. API'ye ulaşılamazsa düğme Releases sayfasına gider. Yeni sürümde sitede bir şey değiştirmek gerekmez.
+`release.js`, GitHub API'den yayımlanmış son sürümleri okur ve içinde kurulum dosyası (`Catail_<sürüm>_x64-setup.exe`) olan en yenisine bağlanır. Taslaklar, ön sürümler ve kurulum dosyası henüz yüklenmemiş sürümler atlanır. Sonuç beş dakika tarayıcıda saklanır ve sürümler sayfasıyla paylaşılır. Düğmeler baştan o anki sürümün kurulum dosyasına doğrudan bağlıdır (`site/site.json` içindeki `downloads`, sayfalarda `{{download:pdf}}` gibi); API cevap vermese bile (örneğin saatlik 60 istek sınırı dolunca) dosya iner, GitHub sayfası açılmaz. API'ye ulaşılınca düğme kendiliğinden daha yeni sürüme geçer. Yeni bir sürüm çıkınca `downloads` içindeki adresi yenisine çevirip `npm run build` yapman iyi olur; yapmazsan eski sürüm iner ve uygulama kendini günceller.
 
 ## Sürümler sayfası
 

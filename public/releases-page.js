@@ -143,17 +143,33 @@ const CONVERT_NOTES_EN = {
   ],
 };
 
-/** Which product this page lists: <ol data-list data-product="convert">, Catail otherwise. */
-const PRODUCT = document.querySelector("[data-list]")?.dataset.product === "convert" ? "convert" : "catail";
-const PRODUCT_NAME = PRODUCT === "convert" ? "Catail Convert" : "Catail";
-const NOTES =
-  PRODUCT === "convert"
-    ? lang === "en"
-      ? CONVERT_NOTES_EN
-      : CONVERT_NOTES_TR
-    : lang === "en"
-      ? NOTES_EN
-      : NOTES_TR;
+// Catail PDF's notes.
+const PDF_NOTES_TR = {
+  "0.1.0": [
+    "İlk sürüm. PDF'leri bilgisayarında düzenler; internete hiç bağlanmaz.",
+    "Sayfaları sürükleyerek sırala, döndür, çoğalt, sil; boş sayfa ekle; PDF'leri ve görselleri birleştir, seçtiğin sayfaları ayrı kaydet.",
+    "Sayfanın üstüne yazı, kalem, vurgulama, kutu, beyaz kutu, imza ve görsel.",
+    "Asıl dosyaya dokunmaz: sonuç yeni bir PDF olarak kaydedilir. Catail-SS kuyruğuna tek tıkla eklenir.",
+  ],
+};
+const PDF_NOTES_EN = {
+  "0.1.0": [
+    "First release. Edits PDFs on your computer; it never goes online.",
+    "Drag pages into order, rotate, duplicate and delete them; add blank pages; merge PDFs and pictures, save chosen pages apart.",
+    "Text, pen, highlighter, boxes, white-out, signatures and pictures on the page.",
+    "Your original stays untouched: the result is saved as a new PDF. One click adds it to Catail-SS's queue.",
+  ],
+};
+
+/** Which product this page lists: <ol data-list data-product="convert">, Catail-SS otherwise. */
+const PRODUCTS = {
+  catail: { name: "Catail-SS", notes: { tr: NOTES_TR, en: NOTES_EN } },
+  convert: { name: "Catail Convert", notes: { tr: CONVERT_NOTES_TR, en: CONVERT_NOTES_EN } },
+  pdf: { name: "Catail PDF", notes: { tr: PDF_NOTES_TR, en: PDF_NOTES_EN } },
+};
+const PRODUCT = document.querySelector("[data-list]")?.dataset.product in PRODUCTS ? document.querySelector("[data-list]").dataset.product : "catail";
+const PRODUCT_NAME = PRODUCTS[PRODUCT].name;
+const NOTES = PRODUCTS[PRODUCT].notes[lang === "en" ? "en" : "tr"];
 
 const numberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });

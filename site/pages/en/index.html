@@ -46,6 +46,31 @@
         </div>
       </section>
 
+      <!-- ===== All in one: the launcher ===== -->
+      <section class="ui-section ui-container" id="launcher">
+        <div class="ui-card studio-launcher">
+          <div class="studio-launcher__text">
+            <span class="ui-eyebrow">All in one</span>
+            <h2 class="ui-title">Catail Launcher</h2>
+            <p class="ui-lead">
+              Install, open and update all of our cats from one window. You never need it, either: every app has its own
+              download button below, so you can install them one by one.
+            </p>
+            <div class="ui-actions">
+              <a class="ui-button ui-button--primary" data-download="launcher" href="{{download:launcher}}">
+                <!-- include windows-icon -->
+                <span class="ui-button__text"><span>Download the launcher</span><small data-download-meta="launcher">Latest version</small></span>
+              </a>
+            </div>
+          </div>
+          <div class="studio-launcher__tiles" aria-hidden="true">
+            <span style="--i: 0">Ss</span>
+            <span style="--i: 1">C</span>
+            <span style="--i: 2">P</span>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== Products: Catail first, then what's coming ===== -->
       <section class="ui-section ui-container" id="products">
         <div class="ui-heading">
@@ -70,7 +95,7 @@
               <li>16 languages and five cat themes; this site wears your cat too</li>
             </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download href="https://github.com/Catail-Studio/catail-ss/releases/latest">Download</a>
+              <a class="ui-button ui-button--primary" data-download href="{{download:catail}}">Download</a>
               <a class="ui-button ui-button--quiet" href="{{to:en/catail/index.html}}">See Catail-SS</a>
             </div>
           </div>
@@ -96,7 +121,7 @@
               <li>FFmpeg for audio and video, only if you say so</li>
             </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="convert" href="https://github.com/Catail-Studio/catail-convert/releases/latest">Download</a>
+              <a class="ui-button ui-button--primary" data-download="convert" href="{{download:convert}}">Download</a>
               <a class="ui-button ui-button--quiet" href="{{to:en/convert/index.html}}">Take a look at Catail Convert</a>
             </div>
           </div>
@@ -115,7 +140,7 @@
             <p>Edit your PDFs on your own computer: arrange, merge and rotate pages; write, draw and sign on them. It never goes online.</p>
             <p class="studio-pdf__meta">Windows 10 and 11 · free · MIT</p>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="pdf" href="https://github.com/Catail-Studio/catail-pdf/releases/latest">Download</a>
+              <a class="ui-button ui-button--primary" data-download="pdf" href="{{download:pdf}}">Download</a>
               <a class="ui-button ui-button--quiet" href="{{to:en/pdf/index.html}}">See Catail PDF</a>
             </div>
           </article>
@@ -128,31 +153,6 @@
             <p>Which small tool would you like? Tell us on GitHub; it could be the next cat.</p>
             <span class="ui-button ui-button--quiet">Suggest one</span>
           </a>
-        </div>
-      </section>
-
-      <!-- ===== All in one: the launcher (shows once its first installer is out) ===== -->
-      <section class="ui-section ui-container" id="launcher">
-        <div class="ui-card studio-launcher">
-          <div class="studio-launcher__text">
-            <span class="ui-eyebrow">All in one</span>
-            <h2 class="ui-title">Catail Launcher</h2>
-            <p class="ui-lead">
-              Install, open and update all of our cats from one window. You never need it, either: every app has its own
-              download button above, so you can install them one by one.
-            </p>
-            <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/latest">
-                <!-- include windows-icon -->
-                <span class="ui-button__text"><span>Download the launcher</span><small data-download-meta="launcher">Latest version</small></span>
-              </a>
-            </div>
-          </div>
-          <div class="studio-launcher__tiles" aria-hidden="true">
-            <span style="--i: 0">Ss</span>
-            <span style="--i: 1">C</span>
-            <span style="--i: 2">P</span>
-          </div>
         </div>
       </section>
 
@@ -196,7 +196,7 @@
           <h2 class="ui-title">Meet our first cat.</h2>
           <p class="ui-lead">Catail is free, open source and one shortcut away.</p>
           <div class="ui-actions ui-actions--center">
-            <a class="ui-button ui-button--primary ui-button--large" data-download href="https://github.com/Catail-Studio/catail-ss/releases/latest">
+            <a class="ui-button ui-button--primary ui-button--large" data-download href="{{download:catail}}">
               <!-- include windows-icon -->
               <span class="ui-button__text"><span>Download for Windows</span><small data-download-meta>Latest version</small></span>
             </a>

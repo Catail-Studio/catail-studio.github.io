@@ -1772,3 +1772,11 @@ body.ui-page {
     width: 42px;
   }
 }
+
+/* The top bar's download button (Catail Launcher). On a phone there is no room for it, and
+   nothing to install a Windows app on anyway. */
+@media (max-width: 600px) {
+  .ui-nav__download {
+    display: none;
+  }
+}

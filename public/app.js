@@ -124,11 +124,8 @@ async function setupDownload() {
   const { releases } = await loadReleases();
   const release = releases[0] ?? null;
   showCount("downloads", releases.length ? totalDownloads(releases) : null);
-  if (!release) {
-    // The links already lead to the Releases page; the text just has to admit it.
-    for (const meta of metas("catail")) meta.textContent = t.fromReleases;
-    return;
-  }
+  // GitHub didn't answer: the links already point at the installer the site was built with.
+  if (!release) return;
   for (const link of links("catail")) link.href = release.url;
   for (const meta of metas("catail")) meta.textContent = describe(release);
 
@@ -144,8 +141,10 @@ async function fillDownloads(product, links, metas) {
   // "coming soon" marks go away then.
   if (release) for (const part of document.querySelectorAll(`[data-when-released="${product}"]`)) part.hidden = false;
   if (release) for (const part of document.querySelectorAll(`[data-until-released="${product}"]`)) part.hidden = true;
-  for (const meta of metas(product)) meta.textContent = release ? describe(release) : t.fromReleases;
-  if (release) for (const link of links(product)) link.href = release.url;
+  // GitHub didn't answer: the links already point at the installer the site was built with.
+  if (!release) return;
+  for (const meta of metas(product)) meta.textContent = describe(release);
+  for (const link of links(product)) link.href = release.url;
 }
 
 /* ---------- Live numbers from GitHub ---------- */

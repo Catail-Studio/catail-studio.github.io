@@ -11,6 +11,8 @@
 //   {{root}}                the way from this page up to the site's root ("", "../", "../../")
 //   {{alt}}                 this page in the other language, as a relative link
 //   {{to:catail/index.html}}  a relative link from this page to that one (a page in site.json)
+//   {{download:pdf}}        a product's current installer (site.json "downloads"); download buttons
+//                           start there and release.js moves them to anything newer
 //   {{url}} {{url.tr}} {{url.en}}   full addresses of this page, and of its two languages
 //   {{lang}}                "tr" or "en"
 //   {{title}} {{description}}  the page's own <title> and meta description (for sharing)
@@ -71,6 +73,11 @@ function fill(text, values, where, from) {
   text = text.replace(/\{\{to:([^}]+)\}\}/g, (_, target) => {
     if (!targets.has(target)) throw new Error(`${where}: {{to:${target}}} is not one of the pages in site.json`);
     return linkFrom(from, target);
+  });
+  text = text.replace(/\{\{download:([\w-]+)\}\}/g, (_, name) => {
+    const url = config.downloads?.[name];
+    if (!url) throw new Error(`${where}: {{download:${name}}} is not in site.json "downloads"`);
+    return url;
   });
   return text.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
     if (!(key in values)) throw new Error(`${where}: unknown {{${key}}}`);

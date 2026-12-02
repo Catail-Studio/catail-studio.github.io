@@ -84,4 +84,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/pdf/" />
   </url>
+  <url>
+    <loc>https://catailstudio.com/pdf/surumler.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://catailstudio.com/pdf/surumler.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/pdf/releases.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/pdf/releases.html" />
+  </url>
+  <url>
+    <loc>https://catailstudio.com/en/pdf/releases.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://catailstudio.com/pdf/surumler.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/pdf/releases.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/pdf/releases.html" />
+  </url>
 </urlset>
