@@ -49,8 +49,8 @@
   ],
   "downloads": {
     "catail": "https://github.com/Catail-Studio/catail-ss/releases/download/v0.9.9/Catail_0.9.9_x64-setup.exe",
-    "convert": "https://github.com/Catail-Studio/catail-convert/releases/download/v0.1.1/Catail.Convert_0.1.1_x64-setup.exe",
-    "pdf": "https://github.com/Catail-Studio/catail-pdf/releases/download/v0.1.0/Catail.PDF_0.1.0_x64-setup.exe",
-    "launcher": "https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.1/Catail.Launcher_0.1.1_x64-setup.exe"
+    "convert": "https://github.com/Catail-Studio/catail-convert/releases/download/v0.1.2/Catail.Convert_0.1.2_x64-setup.exe",
+    "pdf": "https://github.com/Catail-Studio/catail-pdf/releases/download/v0.2.0/Catail.PDF_0.2.0_x64-setup.exe",
+    "launcher": "https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.3/Catail.Launcher_0.1.3_x64-setup.exe"
   }
 }

@@ -160,8 +160,14 @@
             live in memory while the app is open; they aren't written to disk.
           </li>
           <li>
-            <strong>Font:</strong> for text you add to a page, Windows' own font (Segoe UI) is read and only the letters you use are
-            embedded in the PDF you save.
+            <strong>Fonts:</strong> for text you add to a page or change, Windows' own fonts are read (Segoe UI; Times New Roman or Courier
+            New when the changed text was serif or monospaced) and only the letters you use are embedded in the PDF you save.
+          </li>
+          <li>
+            <strong>Text you change or delete:</strong> the old text is taken out of the new PDF you save wherever possible, and its place
+            is covered. On scanned pages and with fonts whose letter widths can't be read it can only be covered; then the old text is
+            hidden but stays in the file as text and can be copied. Catail PDF tells you when saving. The white box never takes text out;
+            it only covers.
           </li>
         </ul>
 

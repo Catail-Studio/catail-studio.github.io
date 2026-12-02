@@ -149,6 +149,11 @@ const CONVERT_NOTES_EN = {
 
 // Catail PDF's notes.
 const PDF_NOTES_TR = {
+  "0.2.0": [
+    "PDF'in kendi yazısı artık seçilip kopyalanabiliyor.",
+    "Yeni \"Yazıyı düzenle\" aracı: sayfadaki bir yazıya tıklayıp yerinde değiştir, seçtiğin yazıyı Delete ile sil. Boyutu ve rengi korunur.",
+    "Değiştirilen ve silinen yazı kaydedilen PDF'ten de çıkarılır; çıkarılamadığı yerlerde (taranmış sayfa, bazı yazı tipleri) yalnızca üstü kapatılır ve kaydederken söylenir.",
+  ],
   "0.1.1": ["Yeni uygulama simgesi."],
   "0.1.0": [
     "İlk sürüm. PDF'leri bilgisayarında düzenler; internete hiç bağlanmaz.",
@@ -158,6 +163,11 @@ const PDF_NOTES_TR = {
   ],
 };
 const PDF_NOTES_EN = {
+  "0.2.0": [
+    "The PDF's own text can now be selected and copied.",
+    "New \"Edit text\" tool: click text on the page to change it in place, or select some and press Delete. Its size and colour are kept.",
+    "Changed and deleted text is also taken out of the saved PDF; where it can't be (scanned pages, some fonts) it is only covered, and saving tells you so.",
+  ],
   "0.1.1": ["A new app icon."],
   "0.1.0": [
     "First release. Edits PDFs on your computer; it never goes online.",
