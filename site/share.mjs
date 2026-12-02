@@ -1,6 +1,6 @@
 // Draws the pictures a shared link shows (public/assets/share/<kind>-<lang>.png, 1200 × 630) from
 // site/share/card.html, with Chrome or Edge running headless. Run it again when a card's words
-// or look change:  npm run share
+// or look change:  npm run share   (or only some: npm run share -- pdf)
 // Set CHROME to the browser's path if it isn't found by itself.
 
 import { execFileSync } from "node:child_process";
@@ -10,7 +10,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "..", "public", "assets", "share");
-const KINDS = ["studio", "catail", "convert"];
+const ALL = ["studio", "catail", "convert", "pdf"];
+const KINDS = process.argv.length > 2 ? ALL.filter((kind) => process.argv.includes(kind)) : ALL;
 const LANGS = ["tr", "en"];
 
 const browsers = [

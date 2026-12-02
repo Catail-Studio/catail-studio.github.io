@@ -28,6 +28,11 @@
       "tr": "convert/surumler.html",
       "en": "en/convert/releases.html",
       "product": "convert"
+    },
+    {
+      "tr": "pdf/index.html",
+      "en": "en/pdf/index.html",
+      "product": "pdf"
     }
   ],
   "redirects": {

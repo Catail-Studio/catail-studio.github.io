@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-cat="orange">
+  <head>
+    <!-- include head -->
+    <title>Catail PDF: edit your PDFs on your own computer, upload nothing</title>
+    <meta
+      name="description"
+      content="Catail PDF is a free and open-source Windows tool for editing PDFs on your own computer: arrange, merge and rotate pages; write, draw and sign on them. It never goes online and your files go nowhere."
+    />
+    <link rel="stylesheet" href="{{root}}style.css" />
+    <link rel="stylesheet" href="{{root}}design.css" />
+    <link rel="stylesheet" href="{{root}}catail.css" />
+    <script type="module" src="{{root}}app.js"></script>
+    <script type="module" src="{{root}}ui.js"></script>
+  </head>
+  <body class="ui-page">
+    <a class="skip" href="#features">Skip to what it does</a>
+
+    <!-- include nav -->
+
+    <main id="top">
+      <!-- ===== Top: the promise, and the cat in its box ===== -->
+      <section class="ui-container ui-hero ui-paws">
+        <nav class="ui-crumbs" aria-label="Location">
+          <a href="{{to:en/index.html}}">Catail Studio</a>
+          <span aria-current="page">Catail PDF</span>
+        </nav>
+        <h1 class="ui-title ui-title--hero">Edit your PDFs on your own computer.</h1>
+        <p class="ui-slogan"><span class="ui-slogan__paw" aria-hidden="true"></span>And it has a cat.<span class="ui-slogan__paw" aria-hidden="true"></span></p>
+        <p class="ui-lead">
+          Signing a contract, merging two PDFs or fixing a page scanned upside down shouldn't mean uploading your file to a site you don't
+          know. Catail PDF arranges, merges and rotates pages, and lets you write, draw and sign on them. It never goes online.
+        </p>
+        <div class="ui-actions ui-actions--center">
+          <a class="ui-button ui-button--primary ui-button--large" data-download="pdf" data-when-released="pdf" hidden href="https://github.com/Catail-Studio/catail-pdf/releases/latest">
+            <!-- include windows-icon -->
+            <span class="ui-button__text"><span>Download for Windows</span><small data-download-meta="pdf">Latest version</small></span>
+          </a>
+          <span class="ui-badge ui-badge--soon" data-until-released="pdf">Coming soon</span>
+          <a class="ui-button ui-button--secondary" href="#features">What does it do?</a>
+        </div>
+        <span class="boxcat" style="width: 220px; margin: 36px auto 0" aria-hidden="true"><span class="boxcat__head"></span><span class="boxcat__front"></span></span>
+      </section>
+
+      <!-- ===== What it does ===== -->
+      <section class="ui-section ui-container" id="features">
+        <div class="ui-heading ui-heading--center">
+          <span class="ui-eyebrow">What it does</span>
+          <h2 class="ui-title">Open, edit, save.</h2>
+          <p class="ui-lead">Your original file stays untouched: changes are saved as a new PDF.</p>
+        </div>
+        <div class="ui-grid ui-grid--3">
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="1" /><rect x="13" y="12" width="7" height="9" rx="1" /><path d="M7 15v3h3M17 9V6h-3" /></svg></span>
+            <h3>Arrange pages</h3>
+            <p>Drag the thumbnails on the left to reorder. Rotate, duplicate or delete the pages you pick, or add a blank one.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M13 11v6" /></svg></span>
+            <h3>Merge and split</h3>
+            <p>Bring several PDFs and pictures (PNG, JPG) into one document. Save the pages you pick as a separate PDF.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z" /></svg></span>
+            <h3>Write and draw</h3>
+            <p>Add text on top of a page, draw with a pen, draw boxes, highlight a line. Text keeps every letter, accents included.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-9 3 0-2 9 1 9 2 0 3-4 5-4 1 0 1 2 2 2h3M3 21h18" /></svg></span>
+            <h3>Sign</h3>
+            <p>Draw your signature once and place it on any page, at any size. A picture works too, for a stamp or a logo.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8v6H8z" /></svg></span>
+            <h3>White box</h3>
+            <p>Cover a spot you don't want shown with a white box. Note: the text underneath stays in the file; it isn't enough for secrets.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg></span>
+            <h3>Undo</h3>
+            <p>Every step can be undone (Ctrl+Z). Closing with unsaved changes asks first.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Privacy ===== -->
+      <section class="ui-section ui-section--tint" id="privacy">
+        <div class="ui-container ui-split">
+          <div class="ui-split__text">
+            <span class="ui-eyebrow">Privacy</span>
+            <h2 class="ui-title">Your documents stay on your computer.</h2>
+            <p class="ui-lead">
+              Online PDF tools upload your file to their servers first. Catail PDF does everything on your own computer and never goes
+              online.
+            </p>
+            <ul class="ui-checks">
+              <li>Opening, editing and saving are fully offline</li>
+              <li>No telemetry, no ads, no account</li>
+              <li>Text uses Windows' own font</li>
+              <li>The installer joins Windows' "Open with" list; it doesn't change your default PDF app</li>
+            </ul>
+            <a class="ui-button ui-button--quiet" href="{{to:en/privacy.html}}#pdf">Read the full privacy notice</a>
+          </div>
+          <div class="ui-card">
+            <h3>Together with Catail-SS</h3>
+            <p>
+              If Catail-SS is installed too, a saved PDF goes into its queue with one click; paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd> where you
+              need it. They share the same cat and language. Each still works fine without the other.
+            </p>
+            <h3>What it can't do yet</h3>
+            <ul class="ui-checks">
+              <li>It can't open PDFs with a password; ones protected against editing open but can't be saved</li>
+              <li>It doesn't change the text already in a PDF; it adds new text on top</li>
+              <li>Windows 10 and 11 only, for now</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Open source ===== -->
+      <section class="ui-section ui-container" id="code">
+        <div class="ui-split">
+          <div class="ui-split__text">
+            <span class="ui-eyebrow">Open source</span>
+            <h2 class="ui-title">The code is out in the open.</h2>
+            <p class="ui-lead">
+              Catail PDF is built with Tauri 2: pdf.js draws the pages, pdf-lib does the saving, the interface is React and TypeScript.
+              Catail's cats and themes come along.
+            </p>
+            <p class="catail-license">License: MIT. Free to use, change and share.</p>
+          </div>
+          <div class="ui-cta">
+            <h2 class="ui-title">Waiting in the cat's box.</h2>
+            <p class="ui-lead" data-until-released="pdf">The first version arrives here soon. It will be free: no account, no ads, no internet needed.</p>
+            <a class="ui-button ui-button--primary ui-button--large" data-download="pdf" data-when-released="pdf" hidden href="https://github.com/Catail-Studio/catail-pdf/releases/latest">
+              <!-- include windows-icon -->
+              <span class="ui-button__text"><span>Download for Windows</span><small data-download-meta="pdf">Latest version</small></span>
+            </a>
+            <ul class="ui-checks ui-checks--row">
+              <li>Windows 10 and 11, 64-bit</li>
+              <li>Installs to your user folder, no admin rights needed</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include footer -->
+  </body>
+</html>

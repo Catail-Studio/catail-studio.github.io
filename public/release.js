@@ -1,4 +1,4 @@
-// Reads the studio's releases (Catail, Catail Convert). latest.json can't be read from a browser
+// Reads the studio's releases (Catail, Catail Convert, Catail Launcher, Catail PDF). latest.json can't be read from a browser
 // (GitHub sends no CORS header for release files) and the file name carries the version, so this
 // asks the GitHub API. Whatever goes wrong, download links keep the product's releases page,
 // which always shows the latest release.
@@ -16,6 +16,16 @@ export const PRODUCTS = {
     // GitHub turns the space of "Catail Convert_0.1.0_x64-setup.exe" into a dot.
     installer: /^catail[ ._-]convert[_-]v?(\d+\.\d+\.\d+)[_-]x64-setup\.exe$/i,
     cacheKey: "catail.site.convert.releases.v1",
+  },
+  launcher: {
+    repo: "Catail-Studio/catail-launcher",
+    installer: /^catail[ ._-]launcher[_-]v?(\d+\.\d+\.\d+)[_-]x64-setup\.exe$/i,
+    cacheKey: "catail.site.launcher.releases.v1",
+  },
+  pdf: {
+    repo: "Catail-Studio/catail-pdf",
+    installer: /^catail[ ._-]pdf[_-]v?(\d+\.\d+\.\d+)[_-]x64-setup\.exe$/i,
+    cacheKey: "catail.site.pdf.releases.v1",
   },
 };
 

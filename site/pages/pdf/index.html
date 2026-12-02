@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr" data-cat="orange">
+  <head>
+    <!-- include head -->
+    <title>Catail PDF: PDF'lerini bilgisayarında düzenle, hiçbir yere yükleme</title>
+    <meta
+      name="description"
+      content="Catail PDF, PDF'leri kendi bilgisayarında düzenleyen ücretsiz ve açık kaynak Windows aracı: sayfaları diz, birleştir, döndür; üstüne yaz, çiz ve imzala. İnternete bağlanmaz, dosyaların hiçbir yere gitmez."
+    />
+    <link rel="stylesheet" href="{{root}}style.css" />
+    <link rel="stylesheet" href="{{root}}design.css" />
+    <link rel="stylesheet" href="{{root}}catail.css" />
+    <script type="module" src="{{root}}app.js"></script>
+    <script type="module" src="{{root}}ui.js"></script>
+  </head>
+  <body class="ui-page">
+    <a class="skip" href="#neler">Neler yaptığına geç</a>
+
+    <!-- include nav -->
+
+    <main id="ust">
+      <!-- ===== Top: the promise, and the cat in its box ===== -->
+      <section class="ui-container ui-hero ui-paws">
+        <nav class="ui-crumbs" aria-label="Konum">
+          <a href="{{to:index.html}}">Catail Studio</a>
+          <span aria-current="page">Catail PDF</span>
+        </nav>
+        <h1 class="ui-title ui-title--hero">PDF'lerini bilgisayarında düzenle.</h1>
+        <p class="ui-slogan"><span class="ui-slogan__paw" aria-hidden="true"></span>Ve bir kedisi var.<span class="ui-slogan__paw" aria-hidden="true"></span></p>
+        <p class="ui-lead">
+          Bir sözleşmeyi imzalamak, iki PDF'i birleştirmek ya da ters taranmış bir sayfayı düzeltmek için dosyanı bilmediğin bir siteye
+          yüklemene gerek yok. Catail PDF sayfaları dizer, birleştirir, döndürür; üstüne yazmanı, çizmeni ve imzalamanı sağlar. İnternete
+          hiç bağlanmaz.
+        </p>
+        <div class="ui-actions ui-actions--center">
+          <a class="ui-button ui-button--primary ui-button--large" data-download="pdf" data-when-released="pdf" hidden href="https://github.com/Catail-Studio/catail-pdf/releases/latest">
+            <!-- include windows-icon -->
+            <span class="ui-button__text"><span>Windows için indir</span><small data-download-meta="pdf">En son sürüm</small></span>
+          </a>
+          <span class="ui-badge ui-badge--soon" data-until-released="pdf">Yakında</span>
+          <a class="ui-button ui-button--secondary" href="#neler">Neler yapar?</a>
+        </div>
+        <span class="boxcat" style="width: 220px; margin: 36px auto 0" aria-hidden="true"><span class="boxcat__head"></span><span class="boxcat__front"></span></span>
+      </section>
+
+      <!-- ===== What it does ===== -->
+      <section class="ui-section ui-container" id="neler">
+        <div class="ui-heading ui-heading--center">
+          <span class="ui-eyebrow">Neler yapar</span>
+          <h2 class="ui-title">Aç, düzenle, kaydet.</h2>
+          <p class="ui-lead">Asıl dosyana dokunmaz: değişiklikler yeni bir PDF olarak kaydedilir.</p>
+        </div>
+        <div class="ui-grid ui-grid--3">
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="1" /><rect x="13" y="12" width="7" height="9" rx="1" /><path d="M7 15v3h3M17 9V6h-3" /></svg></span>
+            <h3>Sayfaları diz</h3>
+            <p>Soldaki küçük resimleri sürükleyerek sırala. Seçtiğin sayfaları döndür, çoğalt, sil ya da boş sayfa ekle.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M13 11v6" /></svg></span>
+            <h3>Birleştir ve ayır</h3>
+            <p>Birkaç PDF'i ve resmi (PNG, JPG) tek belgede topla. Seçtiğin sayfaları ayrı bir PDF olarak kaydet.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z" /></svg></span>
+            <h3>Yaz ve çiz</h3>
+            <p>Sayfanın üstüne yazı ekle, kalemle çiz, kutu çiz, bir satırı vurgula. Yazılar Türkçe harflerle doğru çıkar.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-9 3 0-2 9 1 9 2 0 3-4 5-4 1 0 1 2 2 2h3M3 21h18" /></svg></span>
+            <h3>İmzala</h3>
+            <p>İmzanı bir kez çiz, istediğin sayfaya istediğin boyutta koy. Kaşe ya da logo için bir resim de yerleştirebilirsin.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8v6H8z" /></svg></span>
+            <h3>Beyaz kutu</h3>
+            <p>Görünmesini istemediğin bir yeri beyaz bir kutuyla kapat. Not: alttaki yazı dosyanın içinde kalır; gizli bilgi için yeterli değildir.</p>
+          </div>
+          <div class="ui-card">
+            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg></span>
+            <h3>Geri al</h3>
+            <p>Her adım geri alınır (Ctrl+Z). Kaydetmeden kapatmaya kalkarsan önce sorar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Privacy ===== -->
+      <section class="ui-section ui-section--tint" id="gizlilik">
+        <div class="ui-container ui-split">
+          <div class="ui-split__text">
+            <span class="ui-eyebrow">Gizlilik</span>
+            <h2 class="ui-title">Belgelerin bilgisayarından çıkmaz.</h2>
+            <p class="ui-lead">
+              Çevrimiçi PDF araçları dosyanı önce kendi sunucularına yükler. Catail PDF her şeyi senin bilgisayarında yapar ve internete
+              hiç bağlanmaz.
+            </p>
+            <ul class="ui-checks">
+              <li>Açma, düzenleme ve kaydetme tamamen çevrimdışı</li>
+              <li>Telemetri, reklam ve hesap yok</li>
+              <li>Yazılar için Windows'un kendi yazı tipi kullanılır</li>
+              <li>Kurulum, Windows'un "Birlikte aç" listesine eklenir; varsayılan PDF uygulamanı değiştirmez</li>
+            </ul>
+            <a class="ui-button ui-button--quiet" href="{{to:gizlilik.html}}#pdf">Gizlilik metninin tamamı</a>
+          </div>
+          <div class="ui-card">
+            <h3>Catail-SS ile birlikte</h3>
+            <p>
+              Catail-SS de yüklüyse kaydettiğin PDF tek tıkla onun kuyruğuna girer; hedef uygulamada <kbd>Ctrl</kbd>+<kbd>V</kbd> ile
+              yapıştırırsın. Aynı kediyi ve dili kullanırlar. Biri olmadan öbürü yine tek başına çalışır.
+            </p>
+            <h3>Henüz yapamadıkları</h3>
+            <ul class="ui-checks">
+              <li>Parolalı PDF'leri açamaz; düzenlemeye karşı korumalı olanları açar ama kaydedemez</li>
+              <li>PDF'teki var olan yazıyı değiştirmez; üstüne yeni yazı ekler</li>
+              <li>Şimdilik yalnızca Windows 10 ve 11</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Open source ===== -->
+      <section class="ui-section ui-container" id="kod">
+        <div class="ui-split">
+          <div class="ui-split__text">
+            <span class="ui-eyebrow">Açık kaynak</span>
+            <h2 class="ui-title">Kodu ortada.</h2>
+            <p class="ui-lead">
+              Catail PDF Tauri 2 ile yazıldı: sayfaları pdf.js çizer, kaydetmeyi pdf-lib yapar, arayüz React ve TypeScript. Catail'in kedileri ve
+              temaları da onunla geliyor.
+            </p>
+            <p class="catail-license">Lisans: MIT. Ücretsiz kullanabilir, değiştirebilir ve dağıtabilirsin.</p>
+          </div>
+          <div class="ui-cta">
+            <h2 class="ui-title">Kedi kutusunda bekliyor.</h2>
+            <p class="ui-lead" data-until-released="pdf">İlk sürüm yakında burada. Ücretsiz olacak; hesap yok, reklam yok, internet de gerekmez.</p>
+            <a class="ui-button ui-button--primary ui-button--large" data-download="pdf" data-when-released="pdf" hidden href="https://github.com/Catail-Studio/catail-pdf/releases/latest">
+              <!-- include windows-icon -->
+              <span class="ui-button__text"><span>Windows için indir</span><small data-download-meta="pdf">En son sürüm</small></span>
+            </a>
+            <ul class="ui-checks ui-checks--row">
+              <li>Windows 10 ve 11, 64 bit</li>
+              <li>Kullanıcı klasörüne kurulur, yönetici izni istemez</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include footer -->
+  </body>
+</html>

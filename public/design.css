@@ -280,6 +280,12 @@
   color: var(--on-brand);
 }
 
+/* Parts that wait for a product's first release (app.js), whatever their own display is. */
+[data-when-released][hidden],
+[data-until-released][hidden] {
+  display: none !important;
+}
+
 .ui-badge--soon {
   background: transparent;
   color: var(--muted);

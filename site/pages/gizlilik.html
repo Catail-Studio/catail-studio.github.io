@@ -25,7 +25,7 @@
           Senden hiçbir şey toplamıyoruz. Aşağıda her aracın ve bu sitenin neyi nerede tuttuğunu, internete ne zaman ve
           nereye bağlandığını tek tek yazdık.
         </p>
-        <p class="ui-doc__date">Son güncelleme: 14 Kasım 2026</p>
+        <p class="ui-doc__date">Son güncelleme: 2 Aralık 2026</p>
       </header>
 
       <section class="ui-card ui-doc__summary">
@@ -108,6 +108,77 @@
           <code>%APPDATA%\com.catail.convert\ffmpeg\</code> içine koyar. Bu istekte senden bir bilgi ya da dosya gönderilmez; her
           bağlantıda olduğu gibi IP adresin o sunucuya görünür. Bilgisayarında zaten FFmpeg varsa hiç indirme yapılmaz.
         </p>
+      </section>
+
+      <section class="ui-doc__part" id="launcher">
+        <h2>Catail Launcher</h2>
+
+        <h3>Bilgisayarında tuttukları</h3>
+        <ul>
+          <li><strong>Ayarlar:</strong> seçtiğin kedi ve dil, uygulamanın kendi tarayıcı deposunda (<code>%LOCALAPPDATA%\com.catail.launcher\</code>).</li>
+          <li>
+            <strong>Hangi uygulamaların yüklü olduğu:</strong> Windows'un "Yüklü uygulamalar" listesinden ve uygulamaların köprü
+            klasöründen (<code>%LOCALAPPDATA%\Catail Studio\bridge\</code>) okunur. Hiçbir yere gönderilmez.
+          </li>
+          <li>
+            <strong>İndirilen kurulum dosyaları:</strong> geçici klasörde (<code>%TEMP%\catail-launcher\</code>) durur, kurulumdan
+            sonra silinir.
+          </li>
+        </ul>
+
+        <h3>İnternete bağlandığı anlar</h3>
+        <ul>
+          <li>
+            <strong>Uygulama listesi:</strong> açılışta bu sitedeki <code>apps.json</code> dosyası ve imzası okunur. Stüdyonun
+            imzasını taşımayan bir liste kullanılmaz.
+          </li>
+          <li>
+            <strong>Sürüm denetimi:</strong> her uygulamanın en yeni sürümü GitHub'dan sorulur. Bu isteklerde senden bir bilgi
+            gönderilmez; her bağlantıda olduğu gibi IP adresin GitHub'a ve bu siteyi barındıran sunucuya görünür.
+          </li>
+          <li>
+            <strong>Kurma ve güncelleme:</strong> yalnızca <strong>Yükle</strong> ya da <strong>Güncelle</strong>'ye bastığında
+            kurulum dosyası GitHub'dan indirilir. Kurulmadan önce stüdyonun imzasıyla doğrulanır; tutmazsa silinir ve kurulmaz.
+          </li>
+        </ul>
+        <p>
+          Microsoft Store'dan kurulan Launcher hiçbir şey indirip kurmaz; uygulamaları Store'da açar, kurma ve güncellemeyi Store
+          yapar.
+        </p>
+      </section>
+
+      <section class="ui-doc__part" id="pdf">
+        <h2>Catail PDF</h2>
+
+        <h3>Bilgisayarında tuttukları</h3>
+        <ul>
+          <li><strong>Ayarlar:</strong> seçtiğin kedi ve dil, uygulamanın kendi tarayıcı deposunda (<code>%LOCALAPPDATA%\com.catail.pdf\</code>).</li>
+          <li>
+            <strong>Açtığın belgeler:</strong> Catail PDF özgün dosyayı değiştirmez, silmez ve üstüne yazmaz. Düzenlediğin belge yalnızca
+            <strong>Kaydet</strong>'e bastığında, seçtiğin yere yeni bir PDF olarak yazılır. Açık belgeler ve çizdiğin imza yalnızca
+            uygulama açıkken bellekte durur; diske yazılmaz.
+          </li>
+          <li>
+            <strong>Yazı tipi:</strong> sayfaya eklediğin yazılar için Windows'un kendi yazı tipi (Segoe UI) okunur ve yalnızca
+            kullandığın harfler kaydettiğin PDF'in içine gömülür.
+          </li>
+        </ul>
+
+        <h3>"Birlikte aç" kaydı</h3>
+        <p>
+          Kurulum, PDF dosyalarına sağ tıklayınca çıkan "Birlikte aç" listesine Catail PDF'i ekler (kullanıcı hesabının kayıt
+          defterinde, <code>HKCU\Software\Classes</code>). Varsayılan PDF uygulamanı değiştirmez; kaldırınca bu kayıt da silinir.
+        </p>
+
+        <h3>Catail-SS ile konuşması</h3>
+        <p>
+          Stüdyonun öbür uygulamalarıyla aynı köprü klasörünü (<code>%LOCALAPPDATA%\Catail Studio\bridge\</code>) kullanır: sürümünü,
+          seçili kedi ve dili oraya yazar, Catail-SS'in kedisini ve dilini oradan okur. Kaydettiğin bir PDF'i yalnızca
+          <strong>Catail-SS kuyruğuna ekle</strong>'ye bastığında Catail-SS'e verir; o da yalnızca dosyanın yolunu alır.
+        </p>
+
+        <h3>İnternet</h3>
+        <p>Catail PDF internete hiç bağlanmaz: güncelleme denetimi, telemetri ya da çevrimiçi bir hizmet yok.</p>
       </section>
 
       <section class="ui-doc__part" id="site">

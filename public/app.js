@@ -100,21 +100,25 @@ async function setupDownload() {
     for (const note of document.querySelectorAll("[data-mobile-note]")) note.hidden = false;
   }
 
-  // Buttons without a value are Catail's; data-download="convert" ones are Catail Convert's.
+  // Buttons without a value are Catail's; the others name their product (data-download="convert").
   const has = (product) =>
     product === "catail"
-      ? document.querySelector('[data-download]:not([data-download="convert"])')
+      ? document.querySelector('[data-download=""], [data-download="catail"]')
       : document.querySelector(`[data-download="${product}"]`);
   const links = (product) =>
     product === "catail"
-      ? document.querySelectorAll('[data-download]:not([data-download="convert"])')
+      ? document.querySelectorAll('[data-download=""], [data-download="catail"]')
       : document.querySelectorAll(`[data-download="${product}"]`);
   const metas = (product) =>
     product === "catail"
-      ? document.querySelectorAll('[data-download-meta]:not([data-download-meta="convert"])')
+      ? document.querySelectorAll('[data-download-meta=""], [data-download-meta="catail"]')
       : document.querySelectorAll(`[data-download-meta="${product}"]`);
 
-  if (has("convert")) void fillDownloads("convert", links, metas);
+  for (const product of ["convert", "launcher", "pdf"]) {
+    if (has(product) || document.querySelector(`[data-when-released="${product}"], [data-until-released="${product}"]`)) {
+      void fillDownloads(product, links, metas);
+    }
+  }
   if (!has("catail") && !document.querySelector("[data-count-of]")) return;
 
   const { releases } = await loadReleases();
@@ -136,6 +140,10 @@ async function setupDownload() {
 async function fillDownloads(product, links, metas) {
   const { releases } = await loadReleases({ product });
   const release = releases[0] ?? null;
+  // Sections about a product that isn't out yet stay hidden until its first installer is; its
+  // "coming soon" marks go away then.
+  if (release) for (const part of document.querySelectorAll(`[data-when-released="${product}"]`)) part.hidden = false;
+  if (release) for (const part of document.querySelectorAll(`[data-until-released="${product}"]`)) part.hidden = true;
   for (const meta of metas(product)) meta.textContent = release ? describe(release) : t.fromReleases;
   if (release) for (const link of links(product)) link.href = release.url;
 }

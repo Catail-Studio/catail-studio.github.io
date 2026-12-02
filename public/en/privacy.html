@@ -110,7 +110,7 @@
           We don't collect anything from you. Below, one by one: what each tool and this site keep and where, and when and
           where they go online.
         </p>
-        <p class="ui-doc__date">Last updated: November 14, 2026</p>
+        <p class="ui-doc__date">Last updated: December 2, 2026</p>
       </header>
 
       <section class="ui-card ui-doc__summary">
@@ -193,6 +193,78 @@
           <code>%APPDATA%\com.catail.convert\ffmpeg\</code>. Nothing about you and none of your files are sent; as with any
           connection, that server sees your IP address. If FFmpeg is already on your computer, nothing is downloaded.
         </p>
+      </section>
+
+      <section class="ui-doc__part" id="launcher">
+        <h2>Catail Launcher</h2>
+
+        <h3>What it keeps on your computer</h3>
+        <ul>
+          <li><strong>Settings:</strong> the cat and language you picked, in the app's own browser storage (<code>%LOCALAPPDATA%\com.catail.launcher\</code>).</li>
+          <li>
+            <strong>Which apps are installed:</strong> read from Windows' list of installed apps and from the apps' bridge folder
+            (<code>%LOCALAPPDATA%\Catail Studio\bridge\</code>). None of it is sent anywhere.
+          </li>
+          <li>
+            <strong>Downloaded installers:</strong> wait in the temp folder (<code>%TEMP%\catail-launcher\</code>) and are deleted
+            after installing.
+          </li>
+        </ul>
+
+        <h3>When it goes online</h3>
+        <ul>
+          <li>
+            <strong>The list of apps:</strong> at startup it reads <code>apps.json</code> and its signature from this site. A list
+            without the studio's signature is never used.
+          </li>
+          <li>
+            <strong>Checking versions:</strong> it asks GitHub for each app's newest version. Nothing about you is sent; as with
+            any connection, GitHub and the server hosting this site see your IP address.
+          </li>
+          <li>
+            <strong>Installing and updating:</strong> only when you press <strong>Install</strong> or <strong>Update</strong> is the
+            installer downloaded from GitHub. It is checked against the studio's signature first; if it doesn't match, it is
+            deleted and not installed.
+          </li>
+        </ul>
+        <p>
+          The launcher from the Microsoft Store never downloads or installs anything itself; it opens the apps in the Store, and
+          the Store installs and updates them.
+        </p>
+      </section>
+
+      <section class="ui-doc__part" id="pdf">
+        <h2>Catail PDF</h2>
+
+        <h3>What it keeps on your computer</h3>
+        <ul>
+          <li><strong>Settings:</strong> the cat and language you pick, in the app's own browser storage (<code>%LOCALAPPDATA%\com.catail.pdf\</code>).</li>
+          <li>
+            <strong>Documents you open:</strong> Catail PDF never changes, deletes or overwrites the original file. Your edited document is
+            written only when you press <strong>Save</strong>, as a new PDF wherever you choose. Open documents and the signature you draw
+            live in memory while the app is open; they aren't written to disk.
+          </li>
+          <li>
+            <strong>Font:</strong> for text you add to a page, Windows' own font (Segoe UI) is read and only the letters you use are
+            embedded in the PDF you save.
+          </li>
+        </ul>
+
+        <h3>The "Open with" entry</h3>
+        <p>
+          The installer adds Catail PDF to the "Open with" list you get when right-clicking a PDF (in your user account's registry,
+          <code>HKCU\Software\Classes</code>). It doesn't change your default PDF app, and uninstalling removes the entry.
+        </p>
+
+        <h3>Talking to Catail-SS</h3>
+        <p>
+          It uses the same bridge folder as the studio's other apps (<code>%LOCALAPPDATA%\Catail Studio\bridge\</code>): it writes its
+          version and chosen cat and language there, and reads Catail-SS's cat and language from it. A saved PDF goes to Catail-SS only
+          when you press <strong>Add to Catail-SS queue</strong>, and then only the file's path.
+        </p>
+
+        <h3>Internet</h3>
+        <p>Catail PDF never goes online: no update check, no telemetry, no online service.</p>
       </section>
 
       <section class="ui-doc__part" id="site">

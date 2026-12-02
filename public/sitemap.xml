@@ -72,4 +72,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/convert/releases.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/convert/releases.html" />
   </url>
+  <url>
+    <loc>https://catailstudio.com/pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://catailstudio.com/pdf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/pdf/" />
+  </url>
+  <url>
+    <loc>https://catailstudio.com/en/pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://catailstudio.com/pdf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://catailstudio.com/en/pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://catailstudio.com/en/pdf/" />
+  </url>
 </urlset>

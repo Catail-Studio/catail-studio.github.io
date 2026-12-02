@@ -6,6 +6,7 @@
     "build": "node site/build.mjs",
     "check": "node site/build.mjs --check",
     "serve": "python -m http.server 5180 --directory public",
-    "share": "node site/share.mjs"
+    "share": "node site/share.mjs",
+    "apps": "npx --yes @tauri-apps/cli@2 signer sign -f \"%USERPROFILE%/.tauri/catail.key\" -p \"\" public/apps.json"
   }
 }
