@@ -5,6 +5,7 @@ import { loadReleases, releasesPage } from "./release.js";
 // What changed, in a few words, in each language. A release not listed here shows its notes
 // from GitHub.
 const NOTES_TR = {
+  "0.9.10": ["Yeni uygulama simgesi.", "Tepsideki simge de yenilendi."],
   "0.9.9": [
     "Hayvanlar çok daha uzun süre uyanık: muz yiyor, kavga ediyor, ağaçta sallanıyor; uykuları kısa.",
     "Catail Convert ile birlikte: alan seçince araç çubuğunda Dönüştür, kuyruk panelinin en üstünde Dönüştür.",
@@ -61,6 +62,7 @@ const NOTES_TR = {
 };
 
 const NOTES_EN = {
+  "0.9.10": ["A new app icon.", "The tray icon is new too."],
   "0.9.9": [
     "The animals stay awake much longer, eating bananas, fighting, swinging on the tree; their naps are short.",
     "Together with Catail Convert: Convert on the toolbar after you select an area, and at the top of the queue panel.",
@@ -117,6 +119,7 @@ const NOTES_EN = {
 };
 // Catail Convert's notes, in the same way.
 const CONVERT_NOTES_TR = {
+  "0.1.2": ["Yeni uygulama simgesi.", "Kurulum dosyası artık imzalı; Catail Launcher kurmadan önce imzasını doğrular."],
   "0.1.1": [
     "Kuyruk uygulamasının adı her yerde Catail-SS.",
     "Catail-SS 0.9.8 ile birlikte: ekran görüntüsünü Dönüştür ile kedi kutusuna gönder, kuyruk panelinin üstünden tümünü Convert'e aktar.",
@@ -130,6 +133,7 @@ const CONVERT_NOTES_TR = {
   ],
 };
 const CONVERT_NOTES_EN = {
+  "0.1.2": ["A new app icon.", "The installer is signed now; Catail Launcher checks the signature before installing."],
   "0.1.1": [
     "The queue app is called Catail-SS everywhere.",
     "Together with Catail-SS 0.9.8: send a screenshot to the cat box with Convert, and the whole queue to Convert from the top of its panel.",
@@ -145,6 +149,7 @@ const CONVERT_NOTES_EN = {
 
 // Catail PDF's notes.
 const PDF_NOTES_TR = {
+  "0.1.1": ["Yeni uygulama simgesi."],
   "0.1.0": [
     "İlk sürüm. PDF'leri bilgisayarında düzenler; internete hiç bağlanmaz.",
     "Sayfaları sürükleyerek sırala, döndür, çoğalt, sil; boş sayfa ekle; PDF'leri ve görselleri birleştir, seçtiğin sayfaları ayrı kaydet.",
@@ -153,6 +158,7 @@ const PDF_NOTES_TR = {
   ],
 };
 const PDF_NOTES_EN = {
+  "0.1.1": ["A new app icon."],
   "0.1.0": [
     "First release. Edits PDFs on your computer; it never goes online.",
     "Drag pages into order, rotate, duplicate and delete them; add blank pages; merge PDFs and pictures, save chosen pages apart.",
