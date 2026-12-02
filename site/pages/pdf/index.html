@@ -8,9 +8,12 @@
       content="Catail PDF, PDF'leri kendi bilgisayarında düzenleyen ücretsiz ve açık kaynak Windows aracı: sayfaları diz, birleştir, döndür; üstüne yaz, çiz ve imzala. İnternete bağlanmaz, dosyaların hiçbir yere gitmez."
     />
     <link rel="stylesheet" href="{{root}}style.css" />
+    <link rel="stylesheet" href="{{root}}scenes.css" />
     <link rel="stylesheet" href="{{root}}design.css" />
     <link rel="stylesheet" href="{{root}}catail.css" />
+    <link rel="stylesheet" href="{{root}}features.css" />
     <script type="module" src="{{root}}app.js"></script>
+    <script type="module" src="{{root}}scenes.js"></script>
     <script type="module" src="{{root}}ui.js"></script>
   </head>
   <body class="ui-page">
@@ -39,7 +42,11 @@
           </a>
           <a class="ui-button ui-button--secondary" href="#neler">Neler yapar?</a>
         </div>
-        <span class="boxcat" style="width: 220px; margin: 36px auto 0" aria-hidden="true"><span class="boxcat__head"></span><span class="boxcat__front"></span></span>
+        <div class="pdf-hero__stage">
+          <figure class="scene scene--w6" style="--loop: 10s; --freeze: -8s">
+            <!-- include pdf-scene -->
+          </figure>
+        </div>
       </section>
 
       <!-- ===== What it does ===== -->
@@ -49,36 +56,68 @@
           <h2 class="ui-title">Aç, düzenle, kaydet.</h2>
           <p class="ui-lead">Asıl dosyana dokunmaz: değişiklikler yeni bir PDF olarak kaydedilir.</p>
         </div>
-        <div class="ui-grid ui-grid--3">
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="1" /><rect x="13" y="12" width="7" height="9" rx="1" /><path d="M7 15v3h3M17 9V6h-3" /></svg></span>
-            <h3>Sayfaları diz</h3>
-            <p>Soldaki küçük resimleri sürükleyerek sırala. Seçtiğin sayfaları döndür, çoğalt, sil ya da boş sayfa ekle.</p>
+        <div class="ui-tabs" data-autoplay="9000">
+          <div class="ui-tabs__list" role="tablist" aria-label="Özellik grupları">
+            <button class="ui-tabs__tab" role="tab" aria-selected="true" aria-controls="pdf-tab-0" id="t-pdf-tab-0">Sayfalar</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="pdf-tab-1" id="t-pdf-tab-1">Yaz ve imzala</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="pdf-tab-2" id="t-pdf-tab-2">Gizle ve geri al</button>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M13 11v6" /></svg></span>
-            <h3>Birleştir ve ayır</h3>
-            <p>Birkaç PDF'i ve resmi (PNG, JPG) tek belgede topla. Seçtiğin sayfaları ayrı bir PDF olarak kaydet.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-0" aria-labelledby="t-pdf-tab-0">
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 9s; --freeze: -6s">
+                <!-- include fx-order -->
+                <figcaption>
+                  <h3>Sayfaları diz</h3>
+                  <p>Soldaki küçük resimleri sürükleyerek sırala. Seçtiğin sayfaları döndür, çoğalt, sil ya da boş sayfa ekle.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 8s; --freeze: -5.5s">
+                <!-- include fx-merge -->
+                <figcaption>
+                  <h3>Birleştir ve ayır</h3>
+                  <p>Birkaç PDF'i ve resmi (PNG, JPG) tek belgede topla. Seçtiğin sayfaları ayrı bir PDF olarak kaydet.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z" /></svg></span>
-            <h3>Yaz ve çiz</h3>
-            <p>Sayfanın üstüne yazı ekle, kalemle çiz, kutu çiz, bir satırı vurgula. Yazılar Türkçe harflerle doğru çıkar.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-1" aria-labelledby="t-pdf-tab-1" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 9s; --freeze: -7.5s">
+                <!-- include fx-write -->
+                <figcaption>
+                  <h3>Yaz ve çiz</h3>
+                  <p>Sayfanın üstüne yazı ekle, kalemle çiz, kutu çiz, bir satırı vurgula. Yazılar Türkçe harflerle doğru çıkar.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 8s; --freeze: -6s">
+                <!-- include fx-sign -->
+                <figcaption>
+                  <h3>İmzala</h3>
+                  <p>İmzanı bir kez çiz, istediğin sayfaya istediğin boyutta koy. Kaşe ya da logo için bir resim de yerleştirebilirsin.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-9 3 0-2 9 1 9 2 0 3-4 5-4 1 0 1 2 2 2h3M3 21h18" /></svg></span>
-            <h3>İmzala</h3>
-            <p>İmzanı bir kez çiz, istediğin sayfaya istediğin boyutta koy. Kaşe ya da logo için bir resim de yerleştirebilirsin.</p>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8v6H8z" /></svg></span>
-            <h3>Beyaz kutu</h3>
-            <p>Görünmesini istemediğin bir yeri beyaz bir kutuyla kapat. Not: alttaki yazı dosyanın içinde kalır; gizli bilgi için yeterli değildir.</p>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg></span>
-            <h3>Geri al</h3>
-            <p>Her adım geri alınır (Ctrl+Z). Kaydetmeden kapatmaya kalkarsan önce sorar.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-2" aria-labelledby="t-pdf-tab-2" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 8s; --freeze: -6s">
+                <!-- include fx-white -->
+                <figcaption>
+                  <h3>Beyaz kutu</h3>
+                  <p>Görünmesini istemediğin bir yeri beyaz bir kutuyla kapat. Not: alttaki yazı dosyanın içinde kalır; gizli bilgi için yeterli değildir.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 7s; --freeze: -2.8s">
+                <!-- include fx-undo -->
+                <figcaption>
+                  <h3>Geri al</h3>
+                  <p>Her adım geri alınır (Ctrl+Z). Kaydetmeden kapatmaya kalkarsan önce sorar.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

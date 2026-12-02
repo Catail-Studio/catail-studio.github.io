@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{root}}scenes.css" />
     <link rel="stylesheet" href="{{root}}studio.css" />
     <link rel="stylesheet" href="{{root}}convert.css" />
+    <link rel="stylesheet" href="{{root}}features.css" />
     <script type="module" src="{{root}}app.js"></script>
     <script type="module" src="{{root}}scenes.js"></script>
     <script type="module" src="{{root}}ui.js"></script>
@@ -130,20 +131,32 @@
           </figure>
         </article>
 
-        <div class="studio-next">
-          <article class="ui-card ui-card--product studio-pdf">
-            <div class="ui-card__top">
-              <img class="ui-card__icon" src="{{root}}assets/pdf/icon-128.png" alt="" width="56" height="56" />
-              <span class="ui-badge ui-badge--soon">New</span>
+        <article class="ui-card studio-feature studio-feature--pdf">
+          <div class="studio-feature__text">
+            <div class="studio-feature__name">
+              <img src="{{root}}assets/pdf/icon-128.png" alt="" width="56" height="56" />
+              <div>
+                <h3>Catail PDF</h3>
+                <span>Windows 10 and 11 · free · MIT · <span class="ui-badge ui-badge--soon">New</span></span>
+              </div>
             </div>
-            <h3>Catail PDF</h3>
-            <p>Edit your PDFs on your own computer: arrange, merge and rotate pages; write, draw and sign on them. It never goes online.</p>
-            <p class="studio-pdf__meta">Windows 10 and 11 · free · MIT</p>
+            <ul class="ui-checks">
+              <li>Drag pages into order, rotate, duplicate and delete them</li>
+              <li>Merge PDFs and pictures, save chosen pages apart</li>
+              <li>Write, draw and highlight; draw your signature once, place it anywhere</li>
+              <li>Your original stays untouched, and it never goes online</li>
+            </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="pdf" href="{{download:pdf}}">Download</a>
+              <a class="ui-button ui-button--primary" data-download="pdf" href="{{download:pdf}}">Download now</a>
               <a class="ui-button ui-button--quiet" href="{{to:en/pdf/index.html}}">See Catail PDF</a>
             </div>
-          </article>
+          </div>
+          <figure class="scene studio-feature__scene" style="--loop: 10s; --freeze: -8s">
+            <!-- include pdf-scene -->
+          </figure>
+        </article>
+
+        <div class="studio-next">
           <a class="ui-card ui-card--product ui-card--soon ui-card--hover" href="https://github.com/Catail-Studio/catail-ss/issues">
             <div class="ui-card__top">
               <img class="ui-card__icon" src="{{root}}assets/icon-128.png" alt="" width="56" height="56" />

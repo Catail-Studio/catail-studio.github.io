@@ -59,9 +59,12 @@
       content="Catail PDF, PDF'leri kendi bilgisayarında düzenleyen ücretsiz ve açık kaynak Windows aracı: sayfaları diz, birleştir, döndür; üstüne yaz, çiz ve imzala. İnternete bağlanmaz, dosyaların hiçbir yere gitmez."
     />
     <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../scenes.css" />
     <link rel="stylesheet" href="../design.css" />
     <link rel="stylesheet" href="../catail.css" />
+    <link rel="stylesheet" href="../features.css" />
     <script type="module" src="../app.js"></script>
+    <script type="module" src="../scenes.js"></script>
     <script type="module" src="../ui.js"></script>
   </head>
   <body class="ui-page">
@@ -113,7 +116,7 @@
                     <button class="ui-themes__cat" type="button" data-cat="black" data-pick="black"><span class="cat"><span class="cat__body"></span><span class="cat__foot cat__foot--left"></span><span class="cat__foot cat__foot--right"></span></span><span>Siyah</span></button>
                   </div>
                 </details>
-          <a class="ui-button ui-button--primary ui-button--small ui-nav__download" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.0/Catail.Launcher_0.1.0_x64-setup.exe" title="Catail Launcher'ı indir: bütün uygulamalar tek yerde">İndir</a>
+          <a class="ui-button ui-button--primary ui-button--small ui-nav__download" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.0/Catail.Launcher_0.1.0_x64-setup.exe" title="Bütün uygulamalar tek yerde">Launcher'ı indir</a>
           <details class="ui-nav__mobile">
             <summary aria-label="Menü"><span></span></summary>
             <nav class="ui-nav__sheet" aria-label="Site">
@@ -152,7 +155,26 @@
           </a>
           <a class="ui-button ui-button--secondary" href="#neler">Neler yapar?</a>
         </div>
-        <span class="boxcat" style="width: 220px; margin: 36px auto 0" aria-hidden="true"><span class="boxcat__head"></span><span class="boxcat__front"></span></span>
+        <div class="pdf-hero__stage">
+          <figure class="scene scene--w6" style="--loop: 10s; --freeze: -8s">
+            <div class="win" aria-hidden="true">
+              <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+              <div class="win__body fx pdfx">
+                <span class="fx-thumbs">
+                  <span class="fx-thumb" data-n="1" style="--c: #ff9ecb"><i></i><i></i><i></i><i></i></span>
+                  <span class="fx-thumb" data-n="2" style="--c: #7ee0a1"><i></i><i></i><i></i><i></i></span>
+                  <span class="fx-thumb" data-n="3" style="--c: #7cc4ff"><i></i><i></i><i></i><i></i></span>
+                  <span class="ptr"></span>
+                </span>
+                <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <span class="fx-hl"></span>
+                  <span class="fx-sign__line"></span>
+                  <svg class="fx-ink fx-ink--sign" viewBox="0 0 150 56" preserveAspectRatio="none"><path pathLength="100" d="M6 40 C 14 6, 22 6, 20 34 C 18 54, 30 20, 40 24 C 48 28, 40 44, 52 36 C 62 28, 64 16, 70 30 C 74 40, 82 38, 92 26 C 100 18, 104 34, 116 30 C 126 26, 134 22, 146 28" /></svg>
+                </span>
+              </div>
+            </div>
+          </figure>
+        </div>
       </section>
 
       <!-- ===== What it does ===== -->
@@ -162,36 +184,120 @@
           <h2 class="ui-title">Aç, düzenle, kaydet.</h2>
           <p class="ui-lead">Asıl dosyana dokunmaz: değişiklikler yeni bir PDF olarak kaydedilir.</p>
         </div>
-        <div class="ui-grid ui-grid--3">
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="1" /><rect x="13" y="12" width="7" height="9" rx="1" /><path d="M7 15v3h3M17 9V6h-3" /></svg></span>
-            <h3>Sayfaları diz</h3>
-            <p>Soldaki küçük resimleri sürükleyerek sırala. Seçtiğin sayfaları döndür, çoğalt, sil ya da boş sayfa ekle.</p>
+        <div class="ui-tabs" data-autoplay="9000">
+          <div class="ui-tabs__list" role="tablist" aria-label="Özellik grupları">
+            <button class="ui-tabs__tab" role="tab" aria-selected="true" aria-controls="pdf-tab-0" id="t-pdf-tab-0">Sayfalar</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="pdf-tab-1" id="t-pdf-tab-1">Yaz ve imzala</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="pdf-tab-2" id="t-pdf-tab-2">Gizle ve geri al</button>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M13 11v6" /></svg></span>
-            <h3>Birleştir ve ayır</h3>
-            <p>Birkaç PDF'i ve resmi (PNG, JPG) tek belgede topla. Seçtiğin sayfaları ayrı bir PDF olarak kaydet.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-0" aria-labelledby="t-pdf-tab-0">
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 9s; --freeze: -6s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-order">
+                    <span class="fx-thumbs">
+                      <span class="fx-thumb" data-n="1" style="--c: #ff9ecb"><i></i><i></i><i></i><i></i></span>
+                      <span class="fx-thumb" data-n="2" style="--c: #7ee0a1"><i></i><i></i><i></i><i></i></span>
+                      <span class="fx-thumb" data-n="3" style="--c: #7cc4ff"><i></i><i></i><i></i><i></i></span>
+                      <span class="ptr"></span>
+                    </span>
+                    <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Sayfaları diz</h3>
+                  <p>Soldaki küçük resimleri sürükleyerek sırala. Seçtiğin sayfaları döndür, çoğalt, sil ya da boş sayfa ekle.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 8s; --freeze: -5.5s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-merge">
+                    <span class="fx-doc fx-doc--a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="fx-merge__plus">+</span>
+                    <span class="fx-doc fx-doc--b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="fx-tag fx-merge__count">PDF · 1 + 1</span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Birleştir ve ayır</h3>
+                  <p>Birkaç PDF'i ve resmi (PNG, JPG) tek belgede topla. Seçtiğin sayfaları ayrı bir PDF olarak kaydet.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z" /></svg></span>
-            <h3>Yaz ve çiz</h3>
-            <p>Sayfanın üstüne yazı ekle, kalemle çiz, kutu çiz, bir satırı vurgula. Yazılar Türkçe harflerle doğru çıkar.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-1" aria-labelledby="t-pdf-tab-1" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 9s; --freeze: -7.5s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-write">
+                    <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                      <span class="fx-hl"></span>
+                      <span class="fx-typed">Onaylandı, 2 Aralık</span>
+                      <svg class="fx-ink" viewBox="0 0 210 200" preserveAspectRatio="none"><path pathLength="100" d="M150 128 C 196 118, 200 150, 160 156 C 120 162, 104 142, 120 130 C 132 122, 150 122, 168 126" /></svg>
+                    </span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Yaz ve çiz</h3>
+                  <p>Sayfanın üstüne yazı ekle, kalemle çiz, kutu çiz, bir satırı vurgula. Yazılar Türkçe harflerle doğru çıkar.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 8s; --freeze: -6s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-sign">
+                    <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                      <span class="fx-sign__line"></span>
+                      <svg class="fx-ink" viewBox="0 0 150 56" preserveAspectRatio="none"><path pathLength="100" d="M6 40 C 14 6, 22 6, 20 34 C 18 54, 30 20, 40 24 C 48 28, 40 44, 52 36 C 62 28, 64 16, 70 30 C 74 40, 82 38, 92 26 C 100 18, 104 34, 116 30 C 126 26, 134 22, 146 28" /></svg>
+                      <span class="fx-tag">✓</span>
+                    </span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>İmzala</h3>
+                  <p>İmzanı bir kez çiz, istediğin sayfaya istediğin boyutta koy. Kaşe ya da logo için bir resim de yerleştirebilirsin.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-9 7-9 3 0-2 9 1 9 2 0 3-4 5-4 1 0 1 2 2 2h3M3 21h18" /></svg></span>
-            <h3>İmzala</h3>
-            <p>İmzanı bir kez çiz, istediğin sayfaya istediğin boyutta koy. Kaşe ya da logo için bir resim de yerleştirebilirsin.</p>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8v6H8z" /></svg></span>
-            <h3>Beyaz kutu</h3>
-            <p>Görünmesini istemediğin bir yeri beyaz bir kutuyla kapat. Not: alttaki yazı dosyanın içinde kalır; gizli bilgi için yeterli değildir.</p>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg></span>
-            <h3>Geri al</h3>
-            <p>Her adım geri alınır (Ctrl+Z). Kaydetmeden kapatmaya kalkarsan önce sorar.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="pdf-tab-2" aria-labelledby="t-pdf-tab-2" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 8s; --freeze: -6s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-white">
+                    <span class="fx-doc"><i></i><i></i><i></i><i></i><i class="fx-secret"></i><i></i><i></i><i></i><i></i>
+                      <span class="fx-cover"></span>
+                    </span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Beyaz kutu</h3>
+                  <p>Görünmesini istemediğin bir yeri beyaz bir kutuyla kapat. Not: alttaki yazı dosyanın içinde kalır; gizli bilgi için yeterli değildir.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 7s; --freeze: -2.8s">
+                <div class="win" aria-hidden="true">
+                  <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+                  <div class="win__body fx fx-undo">
+                    <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                      <svg class="fx-ink" viewBox="0 0 210 200" preserveAspectRatio="none"><path pathLength="100" d="M40 120 C 60 80, 80 160, 100 110 S 140 70, 150 130 S 180 150, 186 96" /></svg>
+                      <span class="fx-keys"><kbd>Ctrl</kbd><kbd>Z</kbd></span>
+                    </span>
+                  </div>
+                </div>
+                <figcaption>
+                  <h3>Geri al</h3>
+                  <p>Her adım geri alınır (Ctrl+Z). Kaydetmeden kapatmaya kalkarsan önce sorar.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

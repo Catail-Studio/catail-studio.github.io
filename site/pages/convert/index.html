@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{root}}design.css" />
     <link rel="stylesheet" href="{{root}}catail.css" />
     <link rel="stylesheet" href="{{root}}convert.css" />
+    <link rel="stylesheet" href="{{root}}features.css" />
     <script type="module" src="{{root}}app.js"></script>
     <script type="module" src="{{root}}scenes.js"></script>
     <script type="module" src="{{root}}ui.js"></script>
@@ -56,42 +57,73 @@
           <h2 class="ui-title">Sürükle, bırak, seç.</h2>
           <p class="ui-lead">Dosyanın türüne bakar ve yalnızca anlamlı hedefleri gösterir. Karışık bıraktığın dosyaları kendisi gruplar.</p>
         </div>
-        <div class="ui-grid ui-grid--3 convert-formats">
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg></span>
-            <h3>Görseller</h3>
-            <p class="convert-formats__list">PNG · JPG · WEBP · AVIF · SVG · ICO · BMP · TIFF</p>
-            <p>Kalite ayarı, oranı koruyarak küçültme, çok boyutlu ICO ve EXIF/GPS bilgilerini silme. Önce ve sonra boyutu yan yana.</p>
+        <div class="ui-tabs" data-autoplay="9000">
+          <div class="ui-tabs__list" role="tablist" aria-label="Özellik grupları">
+            <button class="ui-tabs__tab" role="tab" aria-selected="true" aria-controls="convert-tab-0" id="t-convert-tab-0">Görsel ve belge</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="convert-tab-1" id="t-convert-tab-1">Veri ve arşiv</button>
+            <button class="ui-tabs__tab" role="tab" aria-selected="false" aria-controls="convert-tab-2" id="t-convert-tab-2">Ses, video ve toplu</button>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4" /></svg></span>
-            <h3>Belgeler</h3>
-            <p class="convert-formats__list">MD · TXT · HTML · PDF</p>
-            <p>Görselleri tek PDF'te birleştir, PDF'leri birleştir ya da sayfa aralığıyla böl. Markdown'dan HTML ve Türkçe karakterli PDF.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="convert-tab-0" aria-labelledby="t-convert-tab-0">
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 8s; --freeze: -5s">
+                <!-- include fx-shrink -->
+                <figcaption>
+                  <h3>Görseller</h3>
+                <p class="fx-formats">PNG · JPG · WEBP · AVIF · SVG · ICO · BMP · TIFF</p>
+                  <p>Kalite ayarı, oranı koruyarak küçültme, çok boyutlu ICO ve EXIF/GPS bilgilerini silme. Önce ve sonra boyutu yan yana.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 9s; --freeze: -6.5s">
+                <!-- include fx-join -->
+                <figcaption>
+                  <h3>Belgeler</h3>
+                <p class="fx-formats">MD · TXT · HTML · PDF</p>
+                  <p>Görselleri tek PDF'te birleştir, PDF'leri birleştir ya da sayfa aralığıyla böl. Markdown'dan HTML ve Türkçe karakterli PDF.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M8 3c-2 0-3 1-3 3v3c0 1.5-1 2.5-2 3 1 .5 2 1.5 2 3v3c0 2 1 3 3 3M16 3c2 0 3 1 3 3v3c0 1.5 1 2.5 2 3-1 .5-2 1.5-2 3v3c0 2-1 3-3 3" /></svg></span>
-            <h3>Veri dosyaları</h3>
-            <p class="convert-formats__list">JSON · CSV · YAML · TOML · XML</p>
-            <p>Her biri öbürüne, Markdown tabloya da. JSON'u küçült ya da düzenle, CSV ayırıcısını seç. Çıktı her zaman UTF-8.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="convert-tab-1" aria-labelledby="t-convert-tab-1" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 8s; --freeze: -5s">
+                <!-- include fx-data -->
+                <figcaption>
+                  <h3>Veri dosyaları</h3>
+                <p class="fx-formats">JSON · CSV · YAML · TOML · XML</p>
+                  <p>Her biri öbürüne, Markdown tabloya da. JSON'u küçült ya da düzenle, CSV ayırıcısını seç. Çıktı her zaman UTF-8.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 8s; --freeze: -5.5s">
+                <!-- include fx-zip -->
+                <figcaption>
+                  <h3>Arşivler</h3>
+                <p class="fx-formats">ZIP · TAR.GZ</p>
+                  <p>Dönüştürülen dosyaları tek tıkla paketle ya da bir arşivi öbür biçime çevir. Klasörleri de paketler.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l2-3h14l2 3M10 11h4" /></svg></span>
-            <h3>Arşivler</h3>
-            <p class="convert-formats__list">ZIP · TAR.GZ</p>
-            <p>Dönüştürülen dosyaları tek tıkla paketle ya da bir arşivi öbür biçime çevir. Klasörleri de paketler.</p>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2" /><path d="m17 10 4-2v8l-4-2" /></svg></span>
-            <h3>Ses ve video</h3>
-            <p class="convert-formats__list">MP4 · MKV · MOV · WEBM · MP3 · WAV · FLAC · OGG</p>
-            <p>FFmpeg ile: videodan sesi ayıkla, çözünürlüğü düşür, paletli GIF yap. FFmpeg uygulamayla gelmez; ilk seferde sorar.</p>
-            <span class="ui-badge ui-badge--soon">İsteğe bağlı</span>
-          </div>
-          <div class="ui-card">
-            <span class="ui-tile"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg></span>
-            <h3>Toplu ve hızlı</h3>
-            <p>Yüzlerce dosyayı aynı anda, bütün çekirdeklerle dönüştürür. Bozuk bir dosya yalnızca kendi satırında hata verir, gerisi devam eder.</p>
+          <div class="ui-tabs__panel" role="tabpanel" id="convert-tab-2" aria-labelledby="t-convert-tab-2" hidden>
+            <div class="scenes catail-scenes">
+              <figure class="scene" style="--loop: 6s; --freeze: -2s">
+                <!-- include fx-media -->
+                <figcaption>
+                  <h3>Ses ve video <span class="ui-badge ui-badge--soon">İsteğe bağlı</span></h3>
+                <p class="fx-formats">MP4 · MKV · MOV · WEBM · MP3 · WAV · FLAC · OGG</p>
+                  <p>FFmpeg ile: videodan sesi ayıkla, çözünürlüğü düşür, paletli GIF yap. FFmpeg uygulamayla gelmez; ilk seferde sorar.</p>
+                </figcaption>
+              </figure>
+
+              <figure class="scene" style="--loop: 9s; --freeze: -6s">
+                <!-- include fx-batch -->
+                <figcaption>
+                  <h3>Toplu ve hızlı</h3>
+                  <p>Yüzlerce dosyayı aynı anda, bütün çekirdeklerle dönüştürür. Bozuk bir dosya yalnızca kendi satırında hata verir, gerisi devam eder.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

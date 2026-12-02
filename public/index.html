@@ -57,6 +57,7 @@
     <link rel="stylesheet" href="scenes.css" />
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="convert.css" />
+    <link rel="stylesheet" href="features.css" />
     <script type="module" src="app.js"></script>
     <script type="module" src="scenes.js"></script>
     <script type="module" src="ui.js"></script>
@@ -110,7 +111,7 @@
                     <button class="ui-themes__cat" type="button" data-cat="black" data-pick="black"><span class="cat"><span class="cat__body"></span><span class="cat__foot cat__foot--left"></span><span class="cat__foot cat__foot--right"></span></span><span>Siyah</span></button>
                   </div>
                 </details>
-          <a class="ui-button ui-button--primary ui-button--small ui-nav__download" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.0/Catail.Launcher_0.1.0_x64-setup.exe" title="Catail Launcher'ı indir: bütün uygulamalar tek yerde">İndir</a>
+          <a class="ui-button ui-button--primary ui-button--small ui-nav__download" data-download="launcher" href="https://github.com/Catail-Studio/catail-launcher/releases/download/v0.1.0/Catail.Launcher_0.1.0_x64-setup.exe" title="Bütün uygulamalar tek yerde">Launcher'ı indir</a>
           <details class="ui-nav__mobile">
             <summary aria-label="Menü"><span></span></summary>
             <nav class="ui-nav__sheet" aria-label="Site">
@@ -270,20 +271,47 @@
           </figure>
         </article>
 
-        <div class="studio-next">
-          <article class="ui-card ui-card--product studio-pdf">
-            <div class="ui-card__top">
-              <img class="ui-card__icon" src="assets/pdf/icon-128.png" alt="" width="56" height="56" />
-              <span class="ui-badge ui-badge--soon">Yeni</span>
+        <article class="ui-card studio-feature studio-feature--pdf">
+          <div class="studio-feature__text">
+            <div class="studio-feature__name">
+              <img src="assets/pdf/icon-128.png" alt="" width="56" height="56" />
+              <div>
+                <h3>Catail PDF</h3>
+                <span>Windows 10 ve 11 · ücretsiz · MIT · <span class="ui-badge ui-badge--soon">Yeni</span></span>
+              </div>
             </div>
-            <h3>Catail PDF</h3>
-            <p>PDF'lerini bilgisayarında düzenle: sayfaları diz, birleştir, döndür; üstüne yaz, çiz ve imzala. İnternete hiç bağlanmaz.</p>
-            <p class="studio-pdf__meta">Windows 10 ve 11 · ücretsiz · MIT</p>
+            <ul class="ui-checks">
+              <li>Sayfaları sürükleyerek diz, döndür, çoğalt, sil</li>
+              <li>PDF'leri ve resimleri birleştir, seçtiğin sayfaları ayrı kaydet</li>
+              <li>Üstüne yaz, çiz, vurgula; imzanı bir kez çiz, istediğin yere koy</li>
+              <li>Asıl dosyaya dokunmaz, internete hiç bağlanmaz</li>
+            </ul>
             <div class="ui-actions">
-              <a class="ui-button ui-button--primary" data-download="pdf" href="https://github.com/Catail-Studio/catail-pdf/releases/download/v0.1.0/Catail.PDF_0.1.0_x64-setup.exe">İndir</a>
+              <a class="ui-button ui-button--primary" data-download="pdf" href="https://github.com/Catail-Studio/catail-pdf/releases/download/v0.1.0/Catail.PDF_0.1.0_x64-setup.exe">Hemen indir</a>
               <a class="ui-button ui-button--quiet" href="pdf/">Catail PDF'i incele</a>
             </div>
-          </article>
+          </div>
+          <figure class="scene studio-feature__scene" style="--loop: 10s; --freeze: -8s">
+            <div class="win" aria-hidden="true">
+              <div class="win__bar"><span>Catail PDF</span><span class="win__dots"><i></i><i></i><i></i></span></div>
+              <div class="win__body fx pdfx">
+                <span class="fx-thumbs">
+                  <span class="fx-thumb" data-n="1" style="--c: #ff9ecb"><i></i><i></i><i></i><i></i></span>
+                  <span class="fx-thumb" data-n="2" style="--c: #7ee0a1"><i></i><i></i><i></i><i></i></span>
+                  <span class="fx-thumb" data-n="3" style="--c: #7cc4ff"><i></i><i></i><i></i><i></i></span>
+                  <span class="ptr"></span>
+                </span>
+                <span class="fx-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <span class="fx-hl"></span>
+                  <span class="fx-sign__line"></span>
+                  <svg class="fx-ink fx-ink--sign" viewBox="0 0 150 56" preserveAspectRatio="none"><path pathLength="100" d="M6 40 C 14 6, 22 6, 20 34 C 18 54, 30 20, 40 24 C 48 28, 40 44, 52 36 C 62 28, 64 16, 70 30 C 74 40, 82 38, 92 26 C 100 18, 104 34, 116 30 C 126 26, 134 22, 146 28" /></svg>
+                </span>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <div class="studio-next">
           <a class="ui-card ui-card--product ui-card--soon ui-card--hover" href="https://github.com/Catail-Studio/catail-ss/issues">
             <div class="ui-card__top">
               <img class="ui-card__icon" src="assets/icon-128.png" alt="" width="56" height="56" />

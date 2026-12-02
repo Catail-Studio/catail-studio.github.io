@@ -1,0 +1,1568 @@
+/* The feature scenes of Catail Convert and Catail PDF (their pages, and the PDF card on the
+   studio's home page): small windows that act out each feature, like Catail-SS's (scenes.css).
+   Every loop runs for the scene's --loop with no delay, so --freeze can stop a scene on one
+   telling frame for visitors who ask for less motion. */
+
+.fx {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  /* Columns as wide as their content, side by side in the middle. */
+  justify-content: center;
+  min-height: 270px;
+  padding: 24px 5cqw;
+}
+
+/* ---------- Shared parts ---------- */
+
+/* A page of a document: a title bar and lines of text. */
+.fx-doc {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  width: 132px;
+  height: 172px;
+  padding: 14px 12px;
+  border: var(--stroke);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.fx-doc > i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-3);
+}
+
+.fx-doc > i:first-child {
+  width: 55%;
+  height: 10px;
+  margin-bottom: 4px;
+  background: var(--muted);
+  opacity: 0.55;
+}
+
+.fx-doc > i:nth-child(3n) {
+  width: 78%;
+}
+
+.fx-doc > i:nth-child(4n) {
+  width: 64%;
+}
+
+/* A file: its type on a tag, its name and size. */
+.fx-file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 9px;
+  align-items: center;
+  padding: 8px 11px;
+  border: var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--line);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.fx-file b {
+  grid-row: 1 / 3;
+  min-width: 42px;
+  padding: 5px 4px;
+  border-radius: 7px;
+  background: var(--bg-2);
+  font-size: 11.5px;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.fx-file small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fx-file--done b {
+  background: var(--accent);
+  color: var(--on-brand);
+}
+
+/* A photo: sky, sun and a hill. */
+.fx-pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: var(--stroke);
+  border-radius: 10px;
+  background: linear-gradient(#bfe3ff, #e9f6ff);
+}
+
+.fx-pic::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  right: 18%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffc94d;
+}
+
+.fx-pic::after {
+  content: "";
+  position: absolute;
+  inset: 55% -20% -30% -10%;
+  border-radius: 50% 50% 0 0;
+  background: #7cc58b;
+}
+
+.fx-arrow {
+  width: 46px;
+  height: 14px;
+  background: linear-gradient(90deg, var(--muted) 50%, transparent 0) 0 50% / 10px 3px repeat-x;
+  -webkit-mask: linear-gradient(90deg, #000 70%, transparent 0);
+  position: relative;
+  animation: fx-march var(--loop) linear infinite;
+}
+
+@keyframes fx-march {
+  to {
+    background-position-x: 120px;
+  }
+}
+
+.fx-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* ===================== Catail Convert ===================== */
+
+/* --- Pictures: smaller, and the location taken out --- */
+
+.fx-shrink {
+  grid-template-columns: auto auto auto;
+  gap: 4cqw;
+}
+
+.fx-shrink__card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.fx-shrink__card small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.fx-shrink__card em {
+  font-style: normal;
+  color: #1d8a4a;
+}
+
+.fx-shrink__card .fx-pic {
+  width: 120px;
+  height: 92px;
+}
+
+.fx-shrink__card--in .fx-pic {
+  animation: fx-squeeze var(--loop) var(--out) infinite;
+}
+
+.fx-shrink__card--out {
+  animation: fx-pop var(--loop) var(--out) infinite;
+}
+
+.fx-shrink__card--out .fx-pic {
+  width: 92px;
+  height: 70px;
+}
+
+@keyframes fx-squeeze {
+  0%,
+  10%,
+  30%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes fx-pop {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.6);
+  }
+  36%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* The GPS pin: still on the original, crossed out on the copy. */
+.fx-pin {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  padding: 2px 7px;
+  border: var(--stroke);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.fx-pin--gone::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 2.5px;
+  background: var(--danger, #c8325b);
+  transform-origin: left;
+  animation: fx-strike var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-strike {
+  0%,
+  44% {
+    transform: scaleX(0);
+  }
+  54%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.fx-shrink__card--out em {
+  animation: fx-blink-in var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-blink-in {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  64%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Documents: pictures into one PDF --- */
+
+.fx-join {
+  grid-template-columns: auto auto auto;
+  gap: 5cqw;
+}
+
+.fx-join__pics {
+  display: grid;
+  gap: 10px;
+}
+
+.fx-join__pics .fx-pic {
+  width: 70px;
+  height: 50px;
+}
+
+.fx-join__pics .fx-pic:nth-child(1) {
+  animation: fx-fly1 var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-join__pics .fx-pic:nth-child(2) {
+  animation: fx-fly2 var(--loop) var(--in-out, ease-in-out) infinite;
+  filter: hue-rotate(60deg);
+}
+
+.fx-join__pics .fx-pic:nth-child(3) {
+  animation: fx-fly3 var(--loop) var(--in-out, ease-in-out) infinite;
+  filter: hue-rotate(-50deg);
+}
+
+@keyframes fx-fly1 {
+  0%,
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  24%,
+  90% {
+    opacity: 0;
+    transform: translate(150px, 40px) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fx-fly2 {
+  0%,
+  28% {
+    opacity: 1;
+    transform: none;
+  }
+  44%,
+  90% {
+    opacity: 0;
+    transform: translate(150px, 0) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fx-fly3 {
+  0%,
+  48% {
+    opacity: 1;
+    transform: none;
+  }
+  64%,
+  90% {
+    opacity: 0;
+    transform: translate(150px, -40px) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-join__pdf {
+  position: relative;
+  width: 132px;
+  height: 172px;
+}
+
+.fx-join__pdf .fx-doc {
+  position: absolute;
+  inset: 0;
+}
+
+.fx-join__pdf .fx-doc:nth-child(1) {
+  animation: fx-layer1 var(--loop) var(--out) infinite;
+}
+
+.fx-join__pdf .fx-doc:nth-child(2) {
+  animation: fx-layer2 var(--loop) var(--out) infinite;
+}
+
+.fx-join__pdf .fx-doc:nth-child(3) {
+  animation: fx-layer3 var(--loop) var(--out) infinite;
+}
+
+.fx-join__pdf .fx-doc .fx-pic {
+  height: 66px;
+}
+
+@keyframes fx-layer1 {
+  0%,
+  20% {
+    opacity: 0.25;
+    transform: none;
+  }
+  26%,
+  92% {
+    opacity: 1;
+    transform: translate(-12px, -12px);
+  }
+  100% {
+    opacity: 0.25;
+    transform: none;
+  }
+}
+
+@keyframes fx-layer2 {
+  0%,
+  40% {
+    opacity: 0;
+    transform: none;
+  }
+  46%,
+  92% {
+    opacity: 1;
+    transform: translate(-6px, -6px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-layer3 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  66%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-join__count {
+  position: absolute;
+  right: -14px;
+  bottom: -12px;
+  z-index: 2;
+  animation: fx-blink-in var(--loop) var(--out) infinite;
+}
+
+/* --- Data: JSON in, YAML out, a line at a time --- */
+
+.fx-data {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 3cqw;
+  width: 100%;
+}
+
+.fx-code {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--line);
+  font: 700 12.5px/1.35 ui-monospace, Consolas, monospace;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.fx-code b {
+  justify-self: start;
+  margin-bottom: 2px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  font: 800 11px/1.4 var(--ui-text, inherit);
+}
+
+.fx-code--out b {
+  background: var(--accent);
+  color: var(--on-brand);
+}
+
+.fx-code span {
+  color: var(--muted);
+}
+
+.fx-code em {
+  font-style: normal;
+  color: var(--ink);
+}
+
+.fx-code--out .fx-code__lines {
+  display: grid;
+  gap: 6px;
+  animation: fx-reveal var(--loop) linear infinite;
+}
+
+@keyframes fx-reveal {
+  0%,
+  18% {
+    clip-path: inset(0 0 100% 0);
+  }
+  26% {
+    clip-path: inset(0 0 75% 0);
+  }
+  34% {
+    clip-path: inset(0 0 50% 0);
+  }
+  42% {
+    clip-path: inset(0 0 25% 0);
+  }
+  50%,
+  90% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* --- Archives: files drop into a ZIP --- */
+
+.fx-zip {
+  gap: 14px;
+}
+
+.fx-zip__files {
+  display: flex;
+  gap: 10px;
+}
+
+.fx-zip__files .fx-file:nth-child(1) {
+  animation: fx-drop1 var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-zip__files .fx-file:nth-child(2) {
+  animation: fx-drop2 var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-zip__files .fx-file:nth-child(3) {
+  animation: fx-drop3 var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-drop1 {
+  0%,
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  24%,
+  92% {
+    opacity: 0;
+    transform: translate(70px, 76px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fx-drop2 {
+  0%,
+  26% {
+    opacity: 1;
+    transform: none;
+  }
+  40%,
+  92% {
+    opacity: 0;
+    transform: translate(0, 76px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fx-drop3 {
+  0%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  56%,
+  92% {
+    opacity: 0;
+    transform: translate(-70px, 76px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-zip__box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 92px;
+  border: var(--stroke);
+  border-radius: 14px;
+  background: var(--brand);
+  box-shadow: 3px 3px 0 var(--line);
+  animation: fx-gulp var(--loop) var(--out) infinite;
+}
+
+/* The zipper down the middle. */
+.fx-zip__box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  margin-left: -5px;
+  background: repeating-linear-gradient(var(--line) 0 3px, transparent 3px 7px);
+  opacity: 0.5;
+}
+
+.fx-zip__box span {
+  position: relative;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 800;
+  font-size: 12.5px;
+  animation: fx-blink-in var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-gulp {
+  0%,
+  20%,
+  28%,
+  36%,
+  44%,
+  52%,
+  60%,
+  100% {
+    transform: none;
+  }
+  24%,
+  40%,
+  56% {
+    transform: scale(1.06, 0.94);
+  }
+}
+
+/* --- Audio and video: the sound comes out --- */
+
+.fx-media {
+  grid-template-columns: auto auto auto;
+  gap: 4cqw;
+}
+
+.fx-video {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 92px;
+  border: var(--stroke);
+  border-radius: 12px;
+  background: #2b2632;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.fx-video::before {
+  content: "";
+  border-left: 22px solid #fff;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  margin-left: 6px;
+}
+
+.fx-video i {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fx-video i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand);
+  transform-origin: left;
+  animation: fx-play var(--loop) linear infinite;
+}
+
+@keyframes fx-play {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.fx-wave {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.fx-wave__bars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 70px;
+  padding: 0 14px;
+  border: var(--stroke);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.fx-wave__bars i {
+  width: 7px;
+  height: 46px;
+  border-radius: 4px;
+  background: var(--brand);
+  animation: fx-bar var(--loop) ease-in-out infinite;
+}
+
+@keyframes fx-bar {
+  0%,
+  100% {
+    transform: scaleY(var(--a, 0.4));
+  }
+  12.5%,
+  62.5% {
+    transform: scaleY(var(--b, 0.9));
+  }
+  25%,
+  75% {
+    transform: scaleY(var(--c, 0.3));
+  }
+  37.5%,
+  87.5% {
+    transform: scaleY(var(--d, 0.75));
+  }
+  50% {
+    transform: scaleY(var(--a, 0.4));
+  }
+}
+
+/* --- Many at once, on every core --- */
+
+.fx-batch {
+  width: 100%;
+  align-content: center;
+  justify-content: stretch;
+  justify-items: stretch;
+  gap: 10px;
+  padding-inline: 10cqw;
+}
+
+.fx-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.fx-row b {
+  padding: 4px 0;
+  border-radius: 7px;
+  background: var(--bg-2);
+  text-align: center;
+}
+
+.fx-row__bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+
+.fx-row__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transform-origin: left;
+}
+
+.fx-row:nth-child(1) .fx-row__bar i {
+  animation: fx-fill1 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(2) .fx-row__bar i {
+  animation: fx-fill2 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(3) .fx-row__bar i {
+  animation: fx-fill3 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(4) .fx-row__bar i {
+  animation: fx-fill4 var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-fill1 {
+  0%,
+  6% {
+    transform: scaleX(0);
+  }
+  42%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fx-fill2 {
+  0%,
+  6% {
+    transform: scaleX(0);
+  }
+  58%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* The broken file: it stops, turns red, and the others go on. */
+@keyframes fx-fill3 {
+  0%,
+  6% {
+    transform: scaleX(0);
+    background: var(--brand);
+  }
+  30% {
+    transform: scaleX(0.4);
+    background: var(--brand);
+  }
+  34%,
+  92% {
+    transform: scaleX(0.4);
+    background: var(--danger, #c8325b);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fx-fill4 {
+  0%,
+  6% {
+    transform: scaleX(0);
+  }
+  50%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.fx-row__end {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1d8a4a;
+  color: #fff;
+  font-size: 12px;
+  opacity: 0;
+}
+
+.fx-row:nth-child(1) .fx-row__end {
+  animation: fx-done1 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(2) .fx-row__end {
+  animation: fx-done2 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(3) .fx-row__end {
+  background: var(--danger, #c8325b);
+  animation: fx-done0 var(--loop) var(--out) infinite;
+}
+
+.fx-row:nth-child(4) .fx-row__end {
+  animation: fx-done3 var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-done0 {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  38%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-done1 {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  47%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-done2 {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  63%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-done3 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  55%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-cores {
+  justify-self: end;
+}
+
+/* ===================== Catail PDF ===================== */
+
+/* --- Pages: drag the last one to the top --- */
+
+.fx-order {
+  grid-template-columns: auto auto;
+  gap: 6cqw;
+}
+
+.fx-thumbs {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-2);
+}
+
+.fx-thumb {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 48px;
+  height: 60px;
+  padding: 7px 6px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.fx-thumb i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-3);
+}
+
+.fx-thumb i:first-child {
+  height: 12px;
+  background: var(--c, var(--accent));
+}
+
+.fx-thumb::after {
+  content: attr(data-n);
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  translate: 0 -50%;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* One slot = a thumbnail (60) + the gap (10). */
+.fx-thumb:nth-child(1),
+.fx-thumb:nth-child(2) {
+  animation: fx-down var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-thumb:nth-child(3) {
+  z-index: 2;
+  animation: fx-up var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-down {
+  0%,
+  36% {
+    transform: none;
+  }
+  46%,
+  88% {
+    transform: translateY(70px);
+  }
+  98%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes fx-up {
+  0%,
+  14% {
+    transform: none;
+    box-shadow: none;
+  }
+  20% {
+    transform: scale(1.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  }
+  44% {
+    transform: translateY(-140px) scale(1.08);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  }
+  50%,
+  88% {
+    transform: translateY(-140px);
+    box-shadow: none;
+  }
+  98%,
+  100% {
+    transform: none;
+  }
+}
+
+.fx-thumbs .ptr {
+  left: 40px;
+  top: 150px;
+  opacity: 1;
+  animation: fx-ptr-up var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-ptr-up {
+  0%,
+  14% {
+    transform: translate(10px, 10px);
+    opacity: 0;
+  }
+  18% {
+    transform: none;
+    opacity: 1;
+  }
+  44% {
+    transform: translateY(-140px);
+    opacity: 1;
+  }
+  56%,
+  100% {
+    transform: translate(30px, -130px);
+    opacity: 0;
+  }
+}
+
+/* The page turned on its side straightens up. */
+.fx-order .fx-doc {
+  animation: fx-turn var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-turn {
+  0%,
+  52% {
+    transform: rotate(-90deg) scale(0.8);
+  }
+  64%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: rotate(-90deg) scale(0.8);
+  }
+}
+
+/* --- Merge: two PDFs become one --- */
+
+.fx-merge {
+  grid-template-columns: auto auto auto;
+  gap: 2cqw;
+}
+
+.fx-merge .fx-doc {
+  width: 104px;
+  height: 136px;
+}
+
+.fx-merge .fx-doc--a {
+  --c: #ff9ecb;
+  animation: fx-merge-a var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-merge .fx-doc--b {
+  --c: #7cc4ff;
+  z-index: 1;
+  animation: fx-merge-b var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+.fx-merge .fx-doc > i:first-child {
+  background: var(--c);
+  opacity: 1;
+}
+
+.fx-merge__plus {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--muted);
+  animation: fx-plus var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-merge-a {
+  0%,
+  16% {
+    transform: none;
+  }
+  40%,
+  88% {
+    transform: translateX(62px) rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes fx-merge-b {
+  0%,
+  16% {
+    transform: none;
+  }
+  40%,
+  88% {
+    transform: translateX(-62px) translateY(10px) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes fx-plus {
+  0%,
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+  24%,
+  90% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fx-merge__count {
+  position: absolute;
+  bottom: 30px;
+  animation: fx-blink-out var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-blink-out {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  50%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- Write and draw: highlight, typed text, a circle in pen --- */
+
+.fx-write .fx-doc,
+.fx-sign .fx-doc,
+.fx-white .fx-doc,
+.fx-undo .fx-doc {
+  width: 210px;
+  height: 200px;
+  gap: 9px;
+}
+
+.fx-hl {
+  position: absolute;
+  left: 9px;
+  top: 52px;
+  width: 150px;
+  height: 14px;
+  border-radius: 3px;
+  background: #ffe14d;
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+  transform-origin: left;
+  animation: fx-sweep var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-sweep {
+  0%,
+  8% {
+    transform: scaleX(0);
+  }
+  22%,
+  92% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.fx-typed {
+  position: absolute;
+  left: 14px;
+  bottom: 30px;
+  color: #d1345b;
+  font: 700 15px/1 "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  border-right: 2px solid currentColor;
+  padding-right: 2px;
+  animation: fx-type var(--loop) steps(16, end) infinite;
+}
+
+@keyframes fx-type {
+  0%,
+  28% {
+    clip-path: inset(0 100% 0 0);
+  }
+  52%,
+  92% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.fx-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fx-ink path {
+  stroke-dasharray: 100;
+}
+
+.fx-write .fx-ink path {
+  stroke: #2563eb;
+  stroke-width: 2.5;
+  animation: fx-draw-late var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-draw-late {
+  0%,
+  56% {
+    stroke-dashoffset: 100;
+  }
+  74%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* --- Sign: drawn once, placed on the line --- */
+
+.fx-sign__line {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 38px;
+  height: 2px;
+  background: var(--muted);
+  opacity: 0.6;
+}
+
+.fx-sign__line::after {
+  content: "×";
+  position: absolute;
+  left: 0;
+  top: -18px;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.fx-sign .fx-ink {
+  inset: auto 24px 36px 30px;
+  width: auto;
+  height: 54px;
+}
+
+.fx-sign .fx-ink path {
+  stroke: #1b1b1b;
+  stroke-width: 2.6;
+  animation: fx-draw var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-draw {
+  0%,
+  12% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  56%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.fx-sign .fx-tag {
+  position: absolute;
+  top: -12px;
+  right: -14px;
+  animation: fx-blink-out var(--loop) var(--out) infinite;
+}
+
+/* --- White-out: a box hides a line --- */
+
+.fx-secret {
+  background: var(--ink) !important;
+  opacity: 0.75;
+}
+
+.fx-cover {
+  position: absolute;
+  left: 8px;
+  top: 75px;
+  width: 170px;
+  height: 22px;
+  border: 2px dashed var(--muted);
+  border-radius: 3px;
+  background: #fff;
+  transform-origin: left;
+  animation: fx-cover var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-cover {
+  0%,
+  14% {
+    transform: scaleX(0);
+    border-color: var(--muted);
+  }
+  38% {
+    transform: scaleX(1);
+    border-color: var(--muted);
+  }
+  52%,
+  90% {
+    transform: scaleX(1);
+    border-color: transparent;
+  }
+  100% {
+    transform: scaleX(0);
+    border-color: transparent;
+  }
+}
+
+/* --- Undo: a scribble, Ctrl+Z, gone --- */
+
+.fx-undo .fx-ink path {
+  stroke: #d1345b;
+  stroke-width: 3;
+  animation: fx-scribble var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+@keyframes fx-scribble {
+  0%,
+  6% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  30%,
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  56%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.fx-keys {
+  position: absolute;
+  right: -18px;
+  bottom: -14px;
+  display: flex;
+  gap: 4px;
+}
+
+.fx-keys kbd {
+  padding: 5px 9px;
+  border: var(--stroke);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+  font: 800 12.5px/1 var(--ui-text, inherit);
+  animation: fx-key var(--loop) var(--out) infinite;
+}
+
+@keyframes fx-key {
+  0%,
+  44%,
+  58%,
+  100% {
+    transform: none;
+    box-shadow: 0 3px 0 var(--line);
+    background: var(--surface);
+  }
+  50%,
+  53% {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--line);
+    background: var(--accent);
+  }
+}
+
+/* ---------- The editor at the top of Catail PDF's page and on the home page ---------- */
+
+.pdfx {
+  grid-template-columns: auto auto;
+  align-items: start;
+  justify-content: center;
+  gap: 5cqw;
+  min-height: 300px;
+}
+
+.pdfx .fx-doc {
+  width: 230px;
+  height: 260px;
+}
+
+.pdfx .fx-sign__line {
+  bottom: 46px;
+}
+
+.pdfx .fx-sign .fx-ink,
+.pdfx .fx-ink--sign {
+  position: absolute;
+  inset: auto 30px 44px 36px;
+  width: auto;
+  height: 58px;
+}
+
+.pdfx .fx-ink--sign path {
+  stroke: #1b1b1b;
+  stroke-width: 2.6;
+  animation: fx-draw-late var(--loop) var(--in-out, ease-in-out) infinite;
+}
+
+/* Small windows: everything a size down. */
+@container (max-width: 420px) {
+  .fx-shrink__card .fx-pic {
+    width: 86px;
+    height: 66px;
+  }
+
+  .fx-shrink__card--out .fx-pic {
+    width: 66px;
+    height: 50px;
+  }
+
+  .fx-video {
+    width: 104px;
+    height: 70px;
+  }
+
+  .fx-data {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fx-data .fx-arrow {
+    display: none;
+  }
+}
+
+/* ---------- Page parts ---------- */
+
+/* The formats a scene's feature covers, under its title. */
+.fx-formats {
+  margin-top: 4px;
+  color: var(--ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+}
+
+.pdf-hero__stage {
+  width: min(1000px, 100%);
+  margin-top: var(--ui-6);
+  text-align: left;
+}
+
+.pdf-hero__stage .scene {
+  margin: 0;
+}
+
+/* On the home page the editor shares a card with its words: a size down. */
+.studio-feature__scene .pdfx {
+  min-height: 250px;
+}
+
+.studio-feature__scene .pdfx .fx-doc {
+  width: 190px;
+  height: 230px;
+}
